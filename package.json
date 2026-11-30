@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:smoke": "vitest run --reporter=verbose --testNamePattern=smoke.test"
   },
   "dependencies": {
     "@fastify/type-provider-typebox": "^6.3.0",
@@ -28,7 +29,8 @@
     "jsonwebtoken": "^9.0.3",
     "mercurius": "^16.13.0",
     "typebox": "^1.4.7",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "devDependencies": {
     "@babel/core": "^8.1.4",
@@ -36,6 +38,7 @@
     "@babel/preset-typescript": "^8.0.7",
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15"
   }
 }

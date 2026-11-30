@@ -5,6 +5,10 @@ type MutationResult {
   message: String!
 }
 
+type Query {
+  health: String!
+}
+
 enum Role {
   LISTENER
   ADMIN

@@ -1,7 +1,7 @@
 import { RegisterUserCommand } from "../../../application/user/commands/register-user/register-user.command.js";
 import type { GetUserProfileDtoRes } from "../../../application/user/queries/get-user-profile/get-user-profile.dto-res.js";
 import { GetUserProfileQuery } from "../../../application/user/queries/get-user-profile/get-user-profile.query.js";
-import type { ModuleResolvers } from "../common/moduler.resolver.i.js";
+import type { ModuleResolvers } from "../common/module-resolvers.i.js";
 import type { GraphqlRegisterArgs } from "./dtos/graphql-register.args.js";
 
 export const userResolver: ModuleResolvers = {

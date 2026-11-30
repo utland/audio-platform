@@ -9,9 +9,9 @@ import playlistModulePlugin from "./core/modules/playlist-module.plugin.js";
 import trackModulePlugin from "./core/modules/track-module.plugin.js";
 import userModulePlugin from "./core/modules/user-module.plugin.js";
 
-const bootstrap = () => {
+export const configureApp = (logger = false) => {
   const fastify = Fastify({
-    logger: true
+    logger
   }).withTypeProvider<TypeBoxTypeProvider>();
 
   fastify.register(instancesInitPlugin);
@@ -22,6 +22,12 @@ const bootstrap = () => {
   fastify.register(playlistModulePlugin);
   fastify.register(trackModulePlugin);
   fastify.register(userModulePlugin);
+
+  return fastify;
+};
+
+const bootstrap = () => {
+  const fastify = configureApp(true);
 
   fastify.listen({ port: 3000 }, (err, address) => {
     if (err) {
