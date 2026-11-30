@@ -56,7 +56,7 @@ describe("GraphQL API smoke tests", () => {
 
     expect(result.errors).toBeUndefined();
     expect(result.data?.getUserProfile).toBeDefined();
-    expect(result.data?.getUserProfile?.id).toBe("0");
+    expect(result.data?.getUserProfile?.id).toBe("1");
     expect(result.data?.getUserProfile?.email).toBe("user@example.com");
     expect(result.data?.getUserProfile?.login).toBe("user");
     expect(result.data?.getUserProfile?.role).toBe("LISTENER");
