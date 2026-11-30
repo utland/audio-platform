@@ -4,7 +4,7 @@
 
 Закласти базовий репозиторій, інженерні стандарти (`standards/`), автоматичний конвеєр перевірок якості та мінімальний компільований каркас бекенду платформи для прослуховування музики (`audio-platform`).
 
-- **Платформа та мова:** Node.js, TypeScript (`strict: true`), `pnpm`.
+- **Платформа та мова:** Node.js, TypeScript (`strict: true`), `npm`.
 - **API та транспорт:** Fastify (`fastify-plugin`) + Mercurius (`graphql`, `@graphql-tools/schema`, `@graphql-tools/merge`) для побудови модульної GraphQL-схеми.
 - **Валідація контрактів:** TypeBox (`@fastify/type-provider-typebox`) для статичної типізації та валідації вхідних даних.
 - **Робота з даними:** PostgreSQL та MikroORM (`core`, `postgresql`, `decorators`, `migrations`) для мапінгу сутностей і керування міграціями.
@@ -88,8 +88,8 @@ erDiagram
 ## 4. Конвеєр якості та відтворюваність
 
 - **`pre-commit` hook:** запускає перевірку форматування (Prettier) та статичний аналіз (ESLint, включно з правилами меж між шарами) на staged-файлах; блокує коміт за наявності порушень.
-- **`pre-push` hook:** запускає перевірку типів (`pnpm build` / `tsc --noEmit`) та прогін тестів (`pnpm test`).
-- **Скрипти відтворення:** `pnpm lint`, `pnpm build`, `pnpm test`.
+- **`pre-push` hook:** запускає перевірку типів (`npm build` / `tsc --noEmit`) та прогін тестів (`npm test`).
+- **Скрипти відтворення:** `npm lint`, `npm build`, `npm test`.
 
 ## 5. Поза обсягом (Out of Scope)
 

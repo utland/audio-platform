@@ -11,7 +11,7 @@
 * **Playlist** — користувацька добірка треків із налаштуванням публічності.
 
 ## 2. Технологічний стек
-* **Платформа та мова:** Node.js, TypeScript (strict mode), `pnpm`
+* **Платформа та мова:** Node.js, TypeScript (strict mode), `npm`
 * **API та транспорт:** Fastify (`fastify-plugin`) + Mercurius (`graphql`, `@graphql-tools/schema`, `@graphql-tools/merge`)
 * **Валідація контрактів:** TypeBox (`@fastify/type-provider-typebox`)
 * **Робота з даними:** PostgreSQL, MikroORM (`core`, `postgresql`, `decorators`, `migrations`)
@@ -33,20 +33,18 @@
 ```
 
 ## 4. Команди для запуску та перевірки
-Усі перевірки конвеєра відтворюються через `pnpm`:
-
 ```bash
 # Встановлення залежностей
-pnpm install
+npm install
 
 # Перевірка форматування та статичний аналіз (ESLint + Prettier)
-pnpm lint
+npm lint
 
 # Перевірка компіляції TypeScript
-pnpm build
+npm build
 
 # Запуск smoke-тестів та перевірки архітектурних меж
-pnpm test
+npm test
 ```
 
 ### Конвеєр якості (Git Hooks)
