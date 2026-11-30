@@ -17,9 +17,9 @@
 
 - `src/domain/` — чисті доменні сутності (`User`, `Artist`, `Album`, `Track`, `Playlist`) з базовими інваріантами, класи доменних помилок та інтерфейси портів.
 - `src/application/` — каркас патерну **CQS**: інтерфейси `Command` і `Query`, реалізація `CommandBus` / `QueryBus` та скелетні обробники для перевірки зв'язності.
-- `src/infrastructure/` — типізований модуль конфігурації (`env`) та мінімальні in-memory заглушки портів для smoke-тестів.
+- `src/infrastructure/` — мінімальні in-memory заглушки портів для smoke-тестів.
 - `src/presentation/` — базовий каркас Fastify + Mercurius із одним тестовим GraphQL-запитом `health` для перевірки ініціалізації шару. Також по одному use-case за типом Command та Query для перевірки коректності роботи модулів та іх ініціалізації.
-- `src/core/` — composition root: плагіни Fastify (`fastify-plugin`) для інфраструктурних ресурсів та модулі застосунку (`UserModule`, `ArtistModule`, `AlbumModule`, `TrackModule`, `PlaylistModule`).
+- `src/core/` — composition root: плагіни Fastify (`fastify-plugin`) для інфраструктурних ресурсів та модулі застосунку (`UserModule`, `ArtistModule`, `AlbumModule`, `TrackModule`, `PlaylistModule`). Типізований модуль конфігурації (`env`)
 - `standards/` — власні інженерні регламенти: формат `spec.md`, шаблон `ADR` (MADR), `Definition of Done` та перелік автоматичних перевірок.
 
 ### Обов'язкові обмеження
@@ -96,5 +96,5 @@ erDiagram
 1. У папці `standards/` створені 4 регламенти: формат `spec.md`, шаблон `ADR` (MADR), `Definition of Done` та перелік перевірок.
 2. Структура `src/` відповідає 5 визначеним шарам і правилам CQS; ESLint блокує заборонені імпорти між шарами.
 3. Git-хуки (`pre-commit` і `pre-push`) налаштовані та блокують коміт із невідформатованим кодом, помилками ESLint або зламаною збіркою.
-4. Команда `pnpm test` виконує smoke-тести (створення доменної сутності, диспетчеризація команди через `CommandBus`, запит `health` у Fastify/Mercurius та перевірка архітектурних меж) зі статусом `0`.
+4. Команда `pnpm test` виконує smoke-тести (створення доменної сутності, диспетчеризація команди через `CommandBus`, запит `health` у Fastify/Mercurius та перевірка архітектурних меж) зі статусом `ok`.
 5. Залежності у `package.json` пройшли аудит: відсутні зайві чи дублюючі пакети (зокрема дублювання `@types/bcrypt` при нативних типах `bcrypt` або одночасне підключення `typebox` і `@fastify/type-provider-typebox`).
