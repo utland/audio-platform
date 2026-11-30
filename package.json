@@ -1,0 +1,41 @@
+{
+  "name": "audio-platform",
+  "version": "1.0.0",
+  "description": "Audio-platform for streaming and listenins songs, podcasts and etc",
+  "license": "ISC",
+  "author": "Ilya Sizonenko",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@fastify/type-provider-typebox": "^6.3.0",
+    "@graphql-tools/merge": "^10.0.10",
+    "@graphql-tools/schema": "^11.0.10",
+    "@types/bcrypt": "^6.0.0",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.11",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.4.2",
+    "fastify": "^5.8.5",
+    "fastify-plugin": "^6.0.1",
+    "graphql": "^17.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mercurius": "^16.13.0",
+    "typebox": "^1.4.7",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.4",
+    "@babel/eslint-parser": "^8.1.2",
+    "@babel/preset-typescript": "^8.0.7",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1"
+  }
+}
