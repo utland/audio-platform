@@ -12,7 +12,14 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:smoke": "vitest run --reporter=verbose --testNamePattern=smoke.test"
+    "test:smoke": "vitest run --reporter=verbose --testNamePattern=smoke.test",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,js,json,graphql,md}": [
+      "prettier --write",
+      "eslint --fix"
+    ]
   },
   "dependencies": {
     "@fastify/type-provider-typebox": "^6.3.0",
@@ -38,6 +45,8 @@
     "@babel/preset-typescript": "^8.0.7",
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",
     "tsx": "^4.23.15"
   }
