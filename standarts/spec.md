@@ -9,7 +9,7 @@
 - **Валідація контрактів:** TypeBox (`@fastify/type-provider-typebox`) для статичної типізації та валідації вхідних даних.
 - **Робота з даними:** PostgreSQL та MikroORM (`core`, `postgresql`, `decorators`, `migrations`) для мапінгу сутностей і керування міграціями.
 - **Безпека та конфігурація:** `bcrypt` (хешування паролів), `jsonwebtoken` (випуск і перевірка JWT), `dotenv` (конфігурація середовища).
-- **Якість і тестування:** ESLint, Prettier (`tabWidth: 4`, подвійні лапки), Vitest.
+- **Якість і тестування:** ESLint, Prettier, Vitest.
 
 ## 2. Модульна структура та архітектурні обмеження
 
@@ -18,7 +18,7 @@
 - `src/domain/` — чисті доменні сутності (`User`, `Artist`, `Album`, `Track`, `Playlist`) з базовими інваріантами, класи доменних помилок та інтерфейси портів.
 - `src/application/` — каркас патерну **CQS**: інтерфейси `Command` і `Query`, реалізація `CommandBus` / `QueryBus` та скелетні обробники для перевірки зв'язності.
 - `src/infrastructure/` — типізований модуль конфігурації (`env`) та мінімальні in-memory заглушки портів для smoke-тестів.
-- `src/presentation/` — базовий каркас Fastify + Mercurius із єдиним тестовим GraphQL-запитом `health` для перевірки ініціалізації шару.
+- `src/presentation/` — базовий каркас Fastify + Mercurius із одним тестовим GraphQL-запитом `health` для перевірки ініціалізації шару. Також по одному use-case за типом Command та Query для перевірки коректності роботи модулів та іх ініціалізації.
 - `src/core/` — composition root: плагіни Fastify (`fastify-plugin`) для інфраструктурних ресурсів та модулі застосунку (`UserModule`, `ArtistModule`, `AlbumModule`, `TrackModule`, `PlaylistModule`).
 - `standards/` — власні інженерні регламенти: формат `spec.md`, шаблон `ADR` (MADR), `Definition of Done` та перелік автоматичних перевірок.
 
@@ -29,7 +29,7 @@
 3. **Правило CQS у `application`:** шар залежить лише від `domain`; кожен сценарій оформлюється окремим класом (`Command` або `Query`), загальні god-сервіси (напр. `MusicService`, `UserService`) заборонені.
 4. **Єдина точка збірки (`core`):** шар `presentation` не інстанціює репозиторії чи обробники напряму, а взаємодіє з системою виключно через `CommandBus` і `QueryBus`.
 
-## 3. Модель даних (ER) та потік оновлення данихы
+## 3. Модель даних (ER) та потік оновлення даних:
 
 ```mermaid
 erDiagram
@@ -89,15 +89,9 @@ erDiagram
 
 - **`pre-commit` hook:** запускає перевірку форматування (Prettier) та статичний аналіз (ESLint, включно з правилами меж між шарами) на staged-файлах; блокує коміт за наявності порушень.
 - **`pre-push` hook:** запускає перевірку типів (`npm build` / `tsc --noEmit`) та прогін тестів (`npm test`).
-- **Скрипти відтворення:** `npm lint`, `npm build`, `npm test`.
+- **Скрипти відтворення:** `npm run lint`, `npm run build`, `npm run test`.
 
-## 5. Поза обсягом (Out of Scope)
-
-- Реальна реалізація бізнес-сценаріїв, GraphQL-мутацій і запитів (окрім `health`).
-- Підключення PostgreSQL, конфігурація сутностей/міграцій MikroORM, хешування паролів і JWT-авторизація.
-- Потокова передача аудіо (S3/Range-запити), повнотекстовий пошук та підписки.
-
-## 6. Критерії прийняття (Acceptance Criteria)
+## 5. Критерії прийняття (Acceptance Criteria)
 
 1. У папці `standards/` створені 4 регламенти: формат `spec.md`, шаблон `ADR` (MADR), `Definition of Done` та перелік перевірок.
 2. Структура `src/` відповідає 5 визначеним шарам і правилам CQS; ESLint блокує заборонені імпорти між шарами.
