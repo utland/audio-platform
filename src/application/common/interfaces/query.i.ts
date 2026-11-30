@@ -1,3 +1,3 @@
 export interface Query {
-    handle(...args: any[]): Promise<any>;
+  handle(...args: any[]): Promise<any>;
 }

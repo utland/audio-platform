@@ -5,22 +5,21 @@ import type { ModuleResolvers } from "../common/moduler.resolver.i.js";
 import type { GraphqlRegisterArgs } from "./dtos/graphql-register.args.js";
 
 export const userResolver: ModuleResolvers = {
-    Query: {
-        getUserProfile: async (_parent, args, context) => {
-            return await context.fastify.queryBus.execute<GetUserProfileDtoRes>(
-                new GetUserProfileQuery(context.user.id)
-            )
-        }
-    },
-    Mutation: {
-        registerUser: async (_parent, args: GraphqlRegisterArgs, context) => {
-            const { login, password, email } = args;
-
-            await context.fastify.commandBus.execute(
-                new RegisterUserCommand(email, login, password)
-            );
-
-            return { message: "User is successfully registered" }
-        },
+  Query: {
+    getUserProfile: async (_parent, args: { id: string }, context) => {
+      const { id } = args;
+      return await context.fastify.queryBus.execute<GetUserProfileDtoRes>(
+        new GetUserProfileQuery(id)
+      );
     }
-}
+  },
+  Mutation: {
+    registerUser: async (_parent, args: GraphqlRegisterArgs, context) => {
+      const { login, password, email } = args;
+
+      await context.fastify.commandBus.execute(new RegisterUserCommand(email, login, password));
+
+      return { message: "User is successfully registered" };
+    }
+  }
+};

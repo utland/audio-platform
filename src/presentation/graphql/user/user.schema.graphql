@@ -1,12 +1,16 @@
 type Mutation {
-    registerUser(email: String!, login: String!, password: String!): MutationResult
+  registerUser(email: String!, login: String!, password: String!): MutationResult
+}
+
+type Query {
+  getUserProfile: UserProfile
 }
 
 type UserProfile {
-    id: ID!
-    email: String!
-    login: String!
-    role: Role!
-    avatar: String
-    subscriptionsCount: Int!
+  id: ID!
+  email: String!
+  login: String!
+  role: Role!
+  avatar: String
+  subscriptionsCount: Int!
 }

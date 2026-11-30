@@ -1,3 +1,3 @@
 export class GetUserProfileQuery {
-    constructor(public userId: string) {}
+  constructor(public userId: string) {}
 }
