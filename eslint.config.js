@@ -1,4 +1,5 @@
 import babelParser from "@babel/eslint-parser";
+import boundaries from "eslint-plugin-boundaries";
 import globals from "globals";
 
 export default [
@@ -26,6 +27,55 @@ export default [
         {
           argsIgnorePattern: "^_",
           varsIgnorePattern: "^_"
+        }
+      ]
+    }
+  },
+  {
+    files: ["src/{core,application,presentation,infrastructure}/**/*.{ts,js}"],
+    plugins: {
+      boundaries
+    },
+    settings: {
+      "import/resolver": {
+        typescript: {
+          alwaysTryTypes: true
+        }
+      },
+      "boundaries/elements": [
+        { type: "domain", pattern: "src/domain/**" },
+        { type: "application", pattern: "src/application/**" },
+        { type: "presentation", pattern: "src/presentation/**" },
+        { type: "infrastructure", pattern: "src/infrastructure/**" }
+      ]
+    },
+    rules: {
+      "boundaries/dependencies": [
+        "error",
+        {
+          default: "disallow",
+          policies: [
+            {
+              from: { element: { type: "domain" } },
+              allow: { to: { element: { type: "domain" } } }
+            },
+            {
+              from: { element: { type: "application" } },
+              allow: { to: { element: { types: ["domain", "application"] } } }
+            },
+            {
+              from: { element: { type: "presentation" } },
+              allow: {
+                to: { element: { types: ["domain", "application", "presentation"] } }
+              }
+            },
+            {
+              from: { element: { type: "infrastructure" } },
+              allow: {
+                to: { element: { types: ["domain", "application", "infrastructure"] } }
+              }
+            }
+          ]
         }
       ]
     }

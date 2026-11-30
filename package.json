@@ -45,6 +45,8 @@
     "@babel/eslint-parser": "^8.1.2",
     "@babel/preset-typescript": "^8.0.7",
     "eslint": "^10.16.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-boundaries": "^7.4.5",
     "globals": "^17.14.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",

@@ -8,7 +8,8 @@ export class Artist extends AggregateRoot {
     public name: string,
     public bio: string,
     public photoUrl: string,
-    public verified: boolean = false
+    public verified: boolean = false,
+    public userId: string
   ) {
     super();
     this.socialLinks = [];
