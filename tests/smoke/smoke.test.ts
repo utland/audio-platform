@@ -6,7 +6,13 @@ describe("GraphQL API smoke tests", () => {
   let app: FastifyInstance;
 
   beforeEach(async () => {
-    app = configureApp(false);
+    const smokeConfig = {
+      NODE_ENV: "test" as const,
+      PORT: 0,
+      HOST: "test"
+    };
+
+    app = configureApp(false, smokeConfig);
     await app.ready();
   });
 

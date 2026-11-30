@@ -8,8 +8,9 @@ import artistModulePlugin from "./core/modules/artist-module.plugin.js";
 import playlistModulePlugin from "./core/modules/playlist-module.plugin.js";
 import trackModulePlugin from "./core/modules/track-module.plugin.js";
 import userModulePlugin from "./core/modules/user-module.plugin.js";
+import { loadEnv, type BaseSchema } from "./core/config/base.schema.js";
 
-export const configureApp = (logger = false) => {
+export const configureApp = (logger = false, config: BaseSchema) => {
   const fastify = Fastify({
     logger
   }).withTypeProvider<TypeBoxTypeProvider>();
@@ -27,9 +28,10 @@ export const configureApp = (logger = false) => {
 };
 
 const bootstrap = () => {
-  const fastify = configureApp(true);
+  const config = loadEnv();
+  const fastify = configureApp(true, config);
 
-  fastify.listen({ port: 3000 }, (err, address) => {
+  fastify.listen({ port: config.PORT, host: config.HOST }, (err, address) => {
     if (err) {
       fastify.log.error(err);
       process.exit(1);
