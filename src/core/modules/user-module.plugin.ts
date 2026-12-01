@@ -17,33 +17,27 @@ import { UnsubscribeFromArtistCommand } from "../../application/user/commands/un
 import { UpdateUserRoleHandler } from "../../application/user/commands/update-user-role/update-user-role.handler.js";
 import { UpdateUserRoleCommand } from "../../application/user/commands/update-user-role/update-user-role.command.js";
 import { UserFactory } from "../../domain/user/user.factory.js";
-import type { IPasswordService } from "../../application/user/ports/password-hashing.service.i.js";
 import type { IUserReadRepository } from "../../application/user/ports/user.read-repository.i.js";
-import { InMemoryUserReadRepository } from "../../infrastructure/user/user.inmemory-read-repository.js";
-
-const passwordService: IPasswordService = {
-  async hash(password: string): Promise<string> {
-    return password;
-  },
-  async compare(password: string, hashed: string): Promise<boolean> {
-    return password === hashed;
-  }
-};
+import { InMemoryUserReadRepository } from "../../infrastructure/in-memory/user/user.inmemory-read-repository.js";
+import { BcryptService } from "../../infrastructure/external-services/bcrypt.service.js";
 
 const userModulePlugin = async (fastify: FastifyInstance) => {
-  const commandBus = fastify.commandBus as CommandBus;
-  const queryBus = fastify.queryBus as QueryBus;
+  const commandBus = fastify.commandBus;
+  const queryBus = fastify.queryBus;
   const userRepo = fastify.repositories.getUserRepo();
+
   const userReadRepo = new InMemoryUserReadRepository() as unknown as IUserReadRepository;
   const userFactory = new UserFactory();
 
+  const bcryptService = new BcryptService();
+
   commandBus.register(
     RegisterUserCommand,
-    new RegisterUserHandler(userRepo, passwordService, userFactory)
+    new RegisterUserHandler(userRepo, bcryptService, userFactory)
   );
   queryBus.register(
     LoginUserQuery,
-    new LoginUserHandler(userRepo, passwordService, fastify.jwtService)
+    new LoginUserHandler(userRepo, bcryptService, fastify.jwtService)
   );
   queryBus.register(GetUserProfileQuery, new GetUserProfileHandler(userReadRepo));
   queryBus.register(GetUserSubscriptionsQuery, new GetUserSubscriptionsHandler(userReadRepo));
