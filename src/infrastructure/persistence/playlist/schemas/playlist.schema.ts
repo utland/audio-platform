@@ -1,0 +1,18 @@
+import { defineEntity, p } from "@mikro-orm/core";
+import { BaseAggregateSchema } from "../../common/schemas/aggregate.schema";
+import { Playlist } from "../../../../domain/playlist/entity/playlist.entity";
+import { PlaylistTrackSchema } from "./playlist-track.schema";
+
+export const PlaylistSchema = defineEntity({
+  class: Playlist,
+  name: "Playlist",
+  tableName: "playlists",
+  extends: BaseAggregateSchema,
+  properties: {
+    name: p.string(),
+    isPublic: p.string(),
+    imgUrl: p.text(),
+    ownerId: p.string(),
+    tracks: () => p.oneToMany(PlaylistTrackSchema).mappedBy("playlist")
+  }
+});
