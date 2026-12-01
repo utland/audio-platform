@@ -12,7 +12,7 @@ export class RegisterUserHandler implements Command {
     private readonly userFactory: UserFactory
   ) {}
 
-  public async handle(dto: RegisterUserCommand): Promise<void> {
+  public async handle(dto: RegisterUserCommand): Promise<string> {
     const { login, email, password } = dto;
 
     const userWithEmail = await this.userRepo.findByEmail(email);
@@ -26,5 +26,7 @@ export class RegisterUserHandler implements Command {
     const user = await this.userFactory.create({ login, email, passwordHash: hashed });
 
     await this.userRepo.save(user);
+
+    return user.id;
   }
 }

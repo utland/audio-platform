@@ -18,28 +18,16 @@ export const trackResolver: ModuleResolvers = {
   },
   Mutation: {
     publishTrack: async (_parent, args: GraphqlPublishTrackArgs, context) => {
-      await context.fastify.commandBus.execute(
+      const id = await context.fastify.commandBus.execute(
         new PublishTrackCommand(args.title, args.durationSec, args.audioUrl, "", args.albumId ?? "")
       );
 
-      return {
-        id: "",
-        title: args.title,
-        durationSec: args.durationSec,
-        audioUrl: args.audioUrl,
-        playsCount: 0
-      };
+      return { message: "Track is successfully published", id };
     },
     recordTrackPlay: async (_parent, args: GraphqlRecordTrackPlayArgs, context) => {
       await context.fastify.commandBus.execute(new RecordTrackPlayCommand(args.trackId));
 
-      return {
-        id: args.trackId,
-        title: "",
-        durationSec: 0,
-        audioUrl: "",
-        playsCount: 1
-      };
+      return { message: "Track play is successfully recorded" };
     }
   }
 };

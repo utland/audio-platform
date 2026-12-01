@@ -5,6 +5,11 @@ type MutationResult {
   message: String!
 }
 
+type MutationCreateResult {
+  message: String!
+  id: ID
+}
+
 type Query {
   health: String!
 }

@@ -9,7 +9,7 @@ export class CreateAlbumHandler implements Command {
     private readonly albumFactory: AlbumFactory
   ) {}
 
-  public async handle(dto: CreateAlbumCommand): Promise<void> {
+  public async handle(dto: CreateAlbumCommand): Promise<string> {
     const album = await this.albumFactory.create({
       title: dto.title,
       releaseYear: new Date(dto.releaseYear, 0, 1),
@@ -18,5 +18,7 @@ export class CreateAlbumHandler implements Command {
     });
 
     await this.albumRepo.save(album);
+
+    return album.id;
   }
 }

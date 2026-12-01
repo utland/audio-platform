@@ -9,7 +9,7 @@ export class PublishTrackHandler implements Command {
     private readonly trackFactory: TrackFactory
   ) {}
 
-  public async handle(dto: PublishTrackCommand): Promise<void> {
+  public async handle(dto: PublishTrackCommand): Promise<string> {
     const track = await this.trackFactory.create({
       title: dto.title,
       duration: dto.durationSec,
@@ -20,5 +20,7 @@ export class PublishTrackHandler implements Command {
     });
 
     await this.trackRepo.save(track);
+
+    return track.id;
   }
 }

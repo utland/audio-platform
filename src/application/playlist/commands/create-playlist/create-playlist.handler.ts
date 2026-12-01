@@ -9,7 +9,7 @@ export class CreatePlaylistHandler implements Command {
     private readonly playlistFactory: PlaylistFactory
   ) {}
 
-  public async handle(dto: CreatePlaylistCommand): Promise<void> {
+  public async handle(dto: CreatePlaylistCommand): Promise<string> {
     const playlist = await this.playlistFactory.create({
       name: dto.title,
       ownerId: dto.ownerId,
@@ -18,5 +18,7 @@ export class CreatePlaylistHandler implements Command {
     });
 
     await this.playlistRepo.save(playlist);
+
+    return playlist.id;
   }
 }

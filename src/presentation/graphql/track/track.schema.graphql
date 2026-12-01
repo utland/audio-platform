@@ -12,6 +12,11 @@ type Query {
 }
 
 type Mutation {
-  publishTrack(title: String!, durationSec: Int!, audioUrl: String!, albumId: ID): Track!
-  recordTrackPlay(trackId: ID!): Track!
+  publishTrack(
+    title: String!
+    durationSec: Int!
+    audioUrl: String!
+    albumId: ID
+  ): MutationCreateResult!
+  recordTrackPlay(trackId: ID!): MutationResult!
 }

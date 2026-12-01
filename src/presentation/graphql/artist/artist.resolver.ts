@@ -6,16 +6,11 @@ export const artistResolver: ModuleResolvers = {
   Query: {},
   Mutation: {
     createArtistProfile: async (_parent, args: GraphqlCreateArtistProfileArgs, context) => {
-      await context.fastify.commandBus.execute(
+      const id = await context.fastify.commandBus.execute(
         new CreateArtistProfileCommand("", args.stageName, args.bio ?? "")
       );
 
-      return {
-        id: "",
-        stageName: args.stageName,
-        bio: args.bio ?? "",
-        verified: false
-      };
+      return { message: "Artist profile is successfully created", id };
     }
   }
 };

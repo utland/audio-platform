@@ -16,30 +16,25 @@ export const playlistResolver: ModuleResolvers = {
   },
   Mutation: {
     createPlaylist: async (_parent, args: GraphqlCreatePlaylistArgs, context) => {
-      await context.fastify.commandBus.execute(
+      const id = await context.fastify.commandBus.execute(
         new CreatePlaylistCommand(args.title, "", args.isPublic ?? true, "")
       );
 
-      return {
-        id: "",
-        title: args.title,
-        isPublic: args.isPublic ?? true,
-        tracks: []
-      };
+      return { message: "Playlist is successfully created", id };
     },
     addTrackToPlaylist: async (_parent, args: GraphqlAddTrackToPlaylistArgs, context) => {
       await context.fastify.commandBus.execute(
         new AddTrackToPlaylistCommand(args.playlistId, args.trackId, "")
       );
 
-      return { id: args.playlistId, title: "", isPublic: true, tracks: [] };
+      return { message: "Track is successfully added to playlist" };
     },
     removeTrackFromPlaylist: async (_parent, args: GraphqlRemoveTrackFromPlaylistArgs, context) => {
       await context.fastify.commandBus.execute(
         new RemoveTrackFromPlaylistCommand(args.playlistId, args.trackId, "")
       );
 
-      return { id: args.playlistId, title: "", isPublic: true, tracks: [] };
+      return { message: "Track is successfully removed from playlist" };
     }
   }
 };

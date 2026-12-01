@@ -17,9 +17,11 @@ export const userResolver: ModuleResolvers = {
     registerUser: async (_parent, args: GraphqlRegisterArgs, context) => {
       const { login, password, email } = args;
 
-      await context.fastify.commandBus.execute(new RegisterUserCommand(email, login, password));
+      const id = await context.fastify.commandBus.execute(
+        new RegisterUserCommand(email, login, password)
+      );
 
-      return { message: "User is successfully registered" };
+      return { message: "User is successfully registered", id };
     }
   }
 };

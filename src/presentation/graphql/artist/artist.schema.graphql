@@ -6,5 +6,5 @@ type Artist {
 }
 
 type Mutation {
-  createArtistProfile(stageName: String!, bio: String): Artist!
+  createArtistProfile(stageName: String!, bio: String): MutationCreateResult!
 }

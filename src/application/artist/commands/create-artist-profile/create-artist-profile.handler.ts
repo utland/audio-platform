@@ -9,7 +9,7 @@ export class CreateArtistProfileHandler implements Command {
     private readonly artistFactory: ArtistFactory
   ) {}
 
-  public async handle(dto: CreateArtistProfileCommand): Promise<void> {
+  public async handle(dto: CreateArtistProfileCommand): Promise<string> {
     const artist = await this.artistFactory.create({
       userId: dto.userId,
       name: dto.stageName,
@@ -18,5 +18,7 @@ export class CreateArtistProfileHandler implements Command {
     });
 
     await this.artistRepo.save(artist);
+
+    return artist.id;
   }
 }

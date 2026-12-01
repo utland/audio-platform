@@ -12,17 +12,11 @@ export const albumResolver: ModuleResolvers = {
   },
   Mutation: {
     createAlbum: async (_parent, args: GraphqlCreateAlbumArgs, context) => {
-      await context.fastify.commandBus.execute(
+      const id = await context.fastify.commandBus.execute(
         new CreateAlbumCommand(args.title, args.releaseYear, "", args.coverUrl ?? "")
       );
 
-      return {
-        id: "",
-        title: args.title,
-        releaseYear: args.releaseYear,
-        coverUrl: args.coverUrl,
-        tracks: []
-      };
+      return { message: "Album is successfully created" };
     }
   }
 };

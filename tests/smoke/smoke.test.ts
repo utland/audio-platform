@@ -56,15 +56,27 @@ describe("GraphQL API smoke tests", () => {
   });
 
   it("getUserProfile query smoke", async () => {
+    const registerRes = await graphqlRequest(
+      "mutation($email: String!, $login: String!, $password: String!) { registerUser(email: $email, login: $login, password: $password) { message, id } }",
+      {
+        email: `user-test@example.com`,
+        login: `smoke-user`,
+        password: "pass-1234"
+      }
+    );
+
+    const userId = registerRes.data?.registerUser?.id;
+    console.log(userId);
     const result = await graphqlRequest(
-      'query { getUserProfile(id: "1") { id email login role subscriptionsCount } }'
+      "query($id: ID!) { getUserProfile(id: $id) { id email login role subscriptionsCount } }",
+      { id: userId }
     );
 
     expect(result.errors).toBeUndefined();
     expect(result.data?.getUserProfile).toBeDefined();
-    expect(result.data?.getUserProfile?.id).toBe("1");
-    expect(result.data?.getUserProfile?.email).toBe("user@example.com");
-    expect(result.data?.getUserProfile?.login).toBe("user");
+    expect(result.data?.getUserProfile?.id).toBe(userId);
+    expect(result.data?.getUserProfile?.email).toBe("user-test@example.com");
+    expect(result.data?.getUserProfile?.login).toBe("smoke-user");
     expect(result.data?.getUserProfile?.role).toBe("LISTENER");
     expect(result.data?.getUserProfile?.subscriptionsCount).toBe(0);
   });

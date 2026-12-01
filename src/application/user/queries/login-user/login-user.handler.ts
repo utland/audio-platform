@@ -21,7 +21,7 @@ export class LoginUserHandler implements Query {
     const isPasswordValid = await this.passService.compare(password, user.passwordHash);
     if (!isPasswordValid) throw new BadRequestException("Invalid password");
 
-    const token = this.tokenService.register({ id: user.id, role: user.role });
+    const token = await this.tokenService.register({ id: user.id, role: user.role });
     return { accessToken: token };
   }
 }
