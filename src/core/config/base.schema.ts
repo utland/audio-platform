@@ -1,7 +1,11 @@
 import Type, { type Static } from "typebox";
 import { envSchema } from "env-schema";
 
-const baseSchrema = Type.Object({
+const databaseSchema = Type.Object({
+  POSTGRES_URL: Type.String()
+});
+
+const serverSchema = Type.Object({
   NODE_ENV: Type.Union(
     [Type.Literal("development"), Type.Literal("production"), Type.Literal("test")],
     { default: "development" }
@@ -10,11 +14,13 @@ const baseSchrema = Type.Object({
   HOST: Type.String({ default: "localhost" })
 });
 
-export type BaseSchema = Static<typeof baseSchrema>;
+const baseSchema = Type.Intersect([databaseSchema, serverSchema]);
+
+export type BaseSchema = Static<typeof baseSchema>;
 
 export const loadEnv = () => {
   const config = envSchema<BaseSchema>({
-    schema: baseSchrema,
+    schema: baseSchema,
     dotenv: true,
     data: process.env
   });

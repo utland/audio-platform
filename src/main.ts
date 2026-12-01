@@ -11,6 +11,7 @@ import { requestContextStorage } from "./core/common/request-context.js";
 import { randomUUID } from "crypto";
 import instancesInitPlugin from "./core/common/plugins/instances-init.plugin.js";
 import graphqlPlugin from "./core/common/plugins/graphql.plugin.js";
+import databasePlugin from "./core/common/plugins/database.plugin.js";
 
 export const configureApp = (enableLogger = false, config: BaseSchema) => {
   const fastify = Fastify({
@@ -36,6 +37,7 @@ export const configureApp = (enableLogger = false, config: BaseSchema) => {
     requestContextStorage.run({ businessProcessId }, done);
   });
 
+  fastify.register(databasePlugin);
   fastify.register(instancesInitPlugin);
   fastify.register(graphqlPlugin);
 
