@@ -13,7 +13,8 @@ import { commonResolver } from "../../presentation/graphql/common/common.resolve
 
 const require = createRequire(import.meta.url);
 const { mergeTypeDefs } = require("@graphql-tools/merge") as typeof import("@graphql-tools/merge");
-const { makeExecutableSchema } = require("@graphql-tools/schema") as typeof import("@graphql-tools/schema");
+const { makeExecutableSchema } =
+  require("@graphql-tools/schema") as typeof import("@graphql-tools/schema");
 
 interface GraphQLPreExecutionContext {
   fastify: FastifyInstance;
@@ -44,7 +45,14 @@ const graphqlPlugin = async (fastify: FastifyInstance) => {
   const mergedTypeDefs = mergeTypeDefs(graphqlFiles);
   const schema = makeExecutableSchema({
     typeDefs: mergedTypeDefs,
-    resolvers: [albumResolver, artistResolver, playlistResolver, trackResolver, userResolver, commonResolver]
+    resolvers: [
+      albumResolver,
+      artistResolver,
+      playlistResolver,
+      trackResolver,
+      userResolver,
+      commonResolver
+    ]
   });
 
   await fastify.register(mercurius, {

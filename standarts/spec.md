@@ -87,10 +87,6 @@ CREATE TABLE playlist_tracks (
     added_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (playlist_id, track_id)
 );
-
-CREATE INDEX idx_tracks_artist_id ON tracks(artist_id);
-CREATE INDEX idx_tracks_album_id ON tracks(album_id);
-CREATE INDEX idx_playlists_owner_id ON playlists(owner_id);
 ```
 
 ### 3.2. Запити (GraphQL API та ключовий SQL)
@@ -99,6 +95,7 @@ CREATE INDEX idx_playlists_owner_id ON playlists(owner_id);
 type Query {
   health: HealthStatus!
   getUserProfile(id: ID!): User!
+  getUserSubs(id: ID!): [Artist!]!
   getTrackById(id: ID!): Track!
   listTracks(limit: Int = 20, offset: Int = 0): [Track!]!
   getAlbumWithTracks(id: ID!): Album!
