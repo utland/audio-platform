@@ -1,0 +1,15 @@
+type Album {
+  id: ID!
+  title: String!
+  releaseYear: Int!
+  coverUrl: String
+  tracks: [Track!]!
+}
+
+type Query {
+  getAlbumWithTracks(id: ID!): Album!
+}
+
+type Mutation {
+  createAlbum(title: String!, releaseYear: Int!, coverUrl: String): Album!
+}

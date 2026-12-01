@@ -1,0 +1,16 @@
+type Playlist {
+  id: ID!
+  title: String!
+  isPublic: Boolean!
+  tracks: [Track!]!
+}
+
+type Query {
+  getPlaylistWithTracks(id: ID!): Playlist!
+}
+
+type Mutation {
+  createPlaylist(title: String!, isPublic: Boolean = true): Playlist!
+  addTrackToPlaylist(playlistId: ID!, trackId: ID!): Playlist!
+  removeTrackFromPlaylist(playlistId: ID!, trackId: ID!): Playlist!
+}

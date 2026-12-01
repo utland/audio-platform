@@ -1,4 +1,4 @@
 export interface ITokenService {
-  register(payload: any): string;
-  decrypt(token: string): any;
+  register(payload: any): Promise<string>;
+  decrypt(token: string): Promise<any>;
 }

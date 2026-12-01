@@ -1,0 +1,10 @@
+type Artist {
+  id: ID!
+  stageName: String!
+  bio: String!
+  verified: Boolean!
+}
+
+type Mutation {
+  createArtistProfile(stageName: String!, bio: String): Artist!
+}

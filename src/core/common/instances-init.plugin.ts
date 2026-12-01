@@ -7,7 +7,7 @@ import { InMemoryAlbumRepository } from "../../infrastructure/album/album.inmemo
 import { InMemoryPlaylistRepository } from "../../infrastructure/playlist/playlist.inmemory-repository.js";
 import { InMemoryTrackRepository } from "../../infrastructure/track/track.inmemory-repository.js";
 import { InMemoryUserRepository } from "../../infrastructure/user/user.inmemory-repository.js";
-import { InMemoryUserReadRepository } from "../../infrastructure/user/user.inmemory-read-repository.js";
+import type { ITokenService } from "../../application/user/ports/token.service.i.js";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -19,8 +19,8 @@ declare module "fastify" {
       getPlaylistRepo: () => InMemoryPlaylistRepository;
       getTrackRepo: () => InMemoryTrackRepository;
       getUserRepo: () => InMemoryUserRepository;
-      getUserReadRepo: () => InMemoryUserReadRepository;
     };
+    jwtService: ITokenService;
   }
 }
 
@@ -32,7 +32,6 @@ const InstancesInitPlugin = async (fastify: FastifyInstance) => {
   const mikroOrmArtistRepo = new InMemoryArtistRepository();
   const mikroOrmPlaylistRepo = new InMemoryPlaylistRepository();
   const mikroOrmTrackRepo = new InMemoryTrackRepository();
-  const mikroOrmUserReadRepo = new InMemoryUserReadRepository();
   const mikroOrmUserRepo = new InMemoryUserRepository();
 
   fastify.decorate("repositories", {
@@ -50,9 +49,6 @@ const InstancesInitPlugin = async (fastify: FastifyInstance) => {
     },
     getUserRepo() {
       return mikroOrmUserRepo;
-    },
-    getUserReadRepo() {
-      return mikroOrmUserReadRepo;
     }
   });
 
