@@ -8,6 +8,7 @@ import { InMemoryPlaylistRepository } from "../../../infrastructure/in-memory/pl
 import { InMemoryTrackRepository } from "../../../infrastructure/in-memory/track/track.inmemory-repository.js";
 import { InMemoryUserRepository } from "../../../infrastructure/in-memory/user/user.inmemory-repository.js";
 import { JwtService } from "../../../infrastructure/external-services/jwt.service.js";
+import { MikroOrmUnitOfWork } from "../../../infrastructure/persistence/common/microorm-unit-of-work.js";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -21,6 +22,7 @@ declare module "fastify" {
       getUserRepo: () => InMemoryUserRepository;
     };
     jwtService: JwtService;
+    unitOfWork: MikroOrmUnitOfWork;
   }
 }
 
@@ -35,6 +37,7 @@ const InstancesInitPlugin = async (fastify: FastifyInstance) => {
   const mikroOrmUserRepo = new InMemoryUserRepository();
 
   const jwtService = new JwtService();
+  const unitOfWork = new MikroOrmUnitOfWork(fastify.orm);
 
   fastify.decorate("repositories", {
     getArtistRepo() {
@@ -57,6 +60,7 @@ const InstancesInitPlugin = async (fastify: FastifyInstance) => {
   fastify.decorate("commandBus", commandBus);
   fastify.decorate("queryBus", queryBus);
   fastify.decorate("jwtService", jwtService);
+  fastify.decorate("unitOfWork", unitOfWork);
 };
 
 export default fp(InstancesInitPlugin);

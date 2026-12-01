@@ -6,6 +6,12 @@ type Artist {
 }
 
 type Mutation {
-  createArtistProfile(stageName: String!, bio: String): MutationCreateResult!
-    @auth(roles: [ADMIN, ARTIST])
+  registerArtist(
+    login: String!
+    email: String!
+    pass: String!
+    stageName: String!
+    bio: String
+    photoUrl: String
+  ): MutationCreateResult! @auth(roles: [ADMIN])
 }

@@ -105,7 +105,13 @@ type Query {
 type Mutation {
   registerUser(email: String!, username: String!, password: String!): AuthPayload!
   loginUser(email: String!, password: String!): AuthPayload!
-  createArtistProfile(stageName: String!, bio: String): Artist!
+  registerArtist(
+    login: String!
+    email: String!
+    pass: String!
+    stageName: String!
+    bio: String
+  ): Artist!
   createAlbum(title: String!, releaseYear: Int!, coverUrl: String): Album!
   publishTrack(title: String!, durationSec: Int!, audioUrl: String!, albumId: ID): Track!
   createPlaylist(title: String!, isPublic: Boolean = true): Playlist!
