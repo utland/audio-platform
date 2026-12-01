@@ -1,4 +1,4 @@
-import type { Album } from "./album.entity.js";
+import type { Album } from "./album.entity";
 
 export interface IAlbumRepository {
   findById(id: string): Promise<Album | null>;

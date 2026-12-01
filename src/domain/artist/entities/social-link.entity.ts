@@ -1,5 +1,5 @@
-import { LocalEnity } from "../common/domain-objects/local-entity.js";
-import type { Artist } from "./artist.entity.js";
+import { LocalEnity } from "../../common/domain-objects/local-entity";
+import type { Artist } from "./artist.entity";
 
 export class SocialLink extends LocalEnity {
   constructor(

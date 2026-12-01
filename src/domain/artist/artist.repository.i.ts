@@ -1,4 +1,4 @@
-import type { Artist } from "./artist.entity.js";
+import type { Artist } from "./entities/artist.entity";
 
 export interface IArtistRepository {
   findById(id: string): Promise<Artist | null>;

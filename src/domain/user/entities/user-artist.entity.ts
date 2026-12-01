@@ -1,5 +1,5 @@
-import { LocalEnity } from "../common/domain-objects/local-entity.js";
-import type { User } from "./user.entity.js";
+import { LocalEnity } from "../../common/domain-objects/local-entity";
+import type { User } from "./user.entity";
 
 export class UserArtist extends LocalEnity {
   constructor(

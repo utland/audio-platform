@@ -1,4 +1,4 @@
-import { AggregateRoot } from "../common/domain-objects/aggregate.js";
+import { AggregateRoot } from "../common/domain-objects/aggregate";
 
 export class Album extends AggregateRoot {
   constructor(
@@ -9,5 +9,13 @@ export class Album extends AggregateRoot {
     public isClosed: boolean = true
   ) {
     super();
+  }
+
+  public closeAlbum(): void {
+    this.isClosed = true;
+  }
+
+  public openAlbum(): void {
+    this.isClosed = false;
   }
 }

@@ -1,5 +1,5 @@
-import { LocalEnity } from "../common/domain-objects/local-entity.js";
-import type { Playlist } from "./playlist.entity.js";
+import { LocalEnity } from "../../common/domain-objects/local-entity";
+import type { Playlist } from "./playlist.entity";
 
 export class PlaylistTrack extends LocalEnity {
   dateAdded: Date;
