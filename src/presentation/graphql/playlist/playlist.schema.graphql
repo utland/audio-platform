@@ -10,7 +10,7 @@ type Query {
 }
 
 type Mutation {
-  createPlaylist(title: String!, isPublic: Boolean = true): MutationCreateResult!
-  addTrackToPlaylist(playlistId: ID!, trackId: ID!): MutationResult!
-  removeTrackFromPlaylist(playlistId: ID!, trackId: ID!): MutationResult!
+  createPlaylist(title: String!, isPublic: Boolean = true): MutationCreateResult! @auth
+  addTrackToPlaylist(playlistId: ID!, trackId: ID!): MutationResult! @auth
+  removeTrackFromPlaylist(playlistId: ID!, trackId: ID!): MutationResult! @auth
 }

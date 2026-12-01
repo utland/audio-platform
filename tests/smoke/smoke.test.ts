@@ -20,13 +20,21 @@ describe("GraphQL API smoke tests", () => {
     await app.close();
   });
 
-  const graphqlRequest = async (query: string, variables?: Record<string, unknown>) => {
+  const graphqlRequest = async (
+    query: string,
+    variables?: Record<string, unknown>,
+    token?: string
+  ) => {
     const response = await app.inject({
       method: "POST",
       url: "/graphql",
       payload: {
         query,
         variables
+      },
+      headers: {
+        "Content-Type": "application/json",
+        authorization: `Bearer ${token ?? ""}`
       }
     });
 
@@ -65,16 +73,28 @@ describe("GraphQL API smoke tests", () => {
       }
     );
 
-    const userId = registerRes.data?.registerUser?.id;
-    console.log(userId);
+    const loginRes = await graphqlRequest(
+      "query($login: String!, $password: String!) { loginUser(login: $login, password: $password) { accessToken } }",
+      {
+        login: `smoke-user`,
+        password: "pass-1234"
+      }
+    );
+
+    const token = loginRes.data?.loginUser?.accessToken;
+    console.log(loginRes);
+    expect(loginRes.errors).toBeUndefined();
+    expect(token).toBeDefined();
+
     const result = await graphqlRequest(
-      "query($id: ID!) { getUserProfile(id: $id) { id email login role subscriptionsCount } }",
-      { id: userId }
+      "query { getUserProfile { id email login role subscriptionsCount } }",
+      undefined,
+      token
     );
 
     expect(result.errors).toBeUndefined();
     expect(result.data?.getUserProfile).toBeDefined();
-    expect(result.data?.getUserProfile?.id).toBe(userId);
+    expect(result.data?.getUserProfile?.id).toBe(registerRes.data?.registerUser?.id);
     expect(result.data?.getUserProfile?.email).toBe("user-test@example.com");
     expect(result.data?.getUserProfile?.login).toBe("smoke-user");
     expect(result.data?.getUserProfile?.role).toBe("LISTENER");

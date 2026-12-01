@@ -9,11 +9,32 @@ import playlistModulePlugin from "./core/modules/playlist-module.plugin.js";
 import trackModulePlugin from "./core/modules/track-module.plugin.js";
 import userModulePlugin from "./core/modules/user-module.plugin.js";
 import { loadEnv, type BaseSchema } from "./core/config/base.schema.js";
+import { requestContextStorage } from "./core/common/request-context.js";
+import { randomUUID } from "crypto";
 
-export const configureApp = (logger = false, config: BaseSchema) => {
+export const configureApp = (enableLogger = false, config: BaseSchema) => {
   const fastify = Fastify({
-    logger
+    logger: enableLogger
+      ? {
+          level: "debug",
+          mixin() {
+            const store = requestContextStorage.getStore();
+            if (!store) return {};
+            return {
+              businessProcessId: store.businessProcessId,
+              ...(store.user ? { userId: store.user.id } : {})
+            };
+          }
+        }
+      : false
   }).withTypeProvider<TypeBoxTypeProvider>();
+
+  fastify.addHook("onRequest", (request, reply, done) => {
+    const businessProcessId = (request.headers["x-request-id"] as string) || randomUUID();
+
+    reply.header("x-request-id", businessProcessId);
+    requestContextStorage.run({ businessProcessId }, done);
+  });
 
   fastify.register(instancesInitPlugin);
   fastify.register(graphqlPlugin);
