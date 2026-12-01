@@ -17,6 +17,6 @@ type Mutation {
     durationSec: Int!
     audioUrl: String!
     albumId: ID
-  ): MutationCreateResult! @role(roles: [ARTIST])
+  ): MutationCreateResult! @auth(roles: [ARTIST])
   recordTrackPlay(trackId: ID!): MutationResult!
 }

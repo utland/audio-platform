@@ -7,6 +7,5 @@ type Artist {
 
 type Mutation {
   createArtistProfile(stageName: String!, bio: String): MutationCreateResult!
-    @auth
-    @role(roles: [ADMIN, ARTIST])
+    @auth(roles: [ADMIN, ARTIST])
 }

@@ -1,14 +1,13 @@
 import type { FastifyInstance } from "fastify";
 import fp from "fastify-plugin";
-import { CommandBus } from "../../application/common/cqs-buses/command-bus.js";
-import { QueryBus } from "../../application/common/cqs-buses/query-bus.js";
-import type { ITokenService } from "../../application/user/ports/token.service.i.js";
-import { InMemoryAlbumRepository } from "../../infrastructure/in-memory/album/album.inmemory-repository.js";
-import { InMemoryArtistRepository } from "../../infrastructure/in-memory/artist/artist.inmemory-repository.js";
-import { InMemoryPlaylistRepository } from "../../infrastructure/in-memory/playlist/playlist.inmemory-repository.js";
-import { InMemoryTrackRepository } from "../../infrastructure/in-memory/track/track.inmemory-repository.js";
-import { InMemoryUserRepository } from "../../infrastructure/in-memory/user/user.inmemory-repository.js";
-import { JwtService } from "../../infrastructure/external-services/jwt.service.js";
+import { CommandBus } from "../../../application/common/cqs-buses/command-bus.js";
+import { QueryBus } from "../../../application/common/cqs-buses/query-bus.js";
+import { InMemoryAlbumRepository } from "../../../infrastructure/in-memory/album/album.inmemory-repository.js";
+import { InMemoryArtistRepository } from "../../../infrastructure/in-memory/artist/artist.inmemory-repository.js";
+import { InMemoryPlaylistRepository } from "../../../infrastructure/in-memory/playlist/playlist.inmemory-repository.js";
+import { InMemoryTrackRepository } from "../../../infrastructure/in-memory/track/track.inmemory-repository.js";
+import { InMemoryUserRepository } from "../../../infrastructure/in-memory/user/user.inmemory-repository.js";
+import { JwtService } from "../../../infrastructure/external-services/jwt.service.js";
 
 declare module "fastify" {
   interface FastifyInstance {

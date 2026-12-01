@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { UserRole } from "../../domain/user/entities/user.entity";
-import type { BaseDomainError } from "../../domain/common/domain-objects/domain-error";
+import type { UnauthorizedException } from "../../domain/common/domain-errors/unauthorized.exception";
 
 export interface UserContext {
   id: string;
@@ -10,7 +10,7 @@ export interface UserContext {
 export interface RequestContextStore {
   businessProcessId: string;
   user?: UserContext;
-  authError?: BaseDomainError;
+  authError?: UnauthorizedException;
 }
 
 export const requestContextStorage = new AsyncLocalStorage<RequestContextStore>();

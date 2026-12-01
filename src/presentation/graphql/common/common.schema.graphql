@@ -1,5 +1,4 @@
-directive @auth on FIELD_DEFINITION
-directive @role(roles: [Role!]!) on FIELD_DEFINITION
+directive @auth(roles: [Role!]) on FIELD_DEFINITION
 
 type MutationResult {
   message: String!

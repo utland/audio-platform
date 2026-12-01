@@ -1,8 +1,6 @@
 import "dotenv/config";
 import Fastify from "fastify";
 import type { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
-import instancesInitPlugin from "./core/common/instances-init.plugin.js";
-import graphqlPlugin from "./core/common/graphql.plugin.js";
 import albumModulePlugin from "./core/modules/album-module.plugin.js";
 import artistModulePlugin from "./core/modules/artist-module.plugin.js";
 import playlistModulePlugin from "./core/modules/playlist-module.plugin.js";
@@ -11,6 +9,8 @@ import userModulePlugin from "./core/modules/user-module.plugin.js";
 import { loadEnv, type BaseSchema } from "./core/config/base.schema.js";
 import { requestContextStorage } from "./core/common/request-context.js";
 import { randomUUID } from "crypto";
+import instancesInitPlugin from "./core/common/plugins/instances-init.plugin.js";
+import graphqlPlugin from "./core/common/plugins/graphql.plugin.js";
 
 export const configureApp = (enableLogger = false, config: BaseSchema) => {
   const fastify = Fastify({

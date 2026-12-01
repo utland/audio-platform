@@ -82,7 +82,6 @@ describe("GraphQL API smoke tests", () => {
     );
 
     const token = loginRes.data?.loginUser?.accessToken;
-    console.log(loginRes);
     expect(loginRes.errors).toBeUndefined();
     expect(token).toBeDefined();
 
