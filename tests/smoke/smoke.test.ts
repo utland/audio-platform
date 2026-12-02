@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { FastifyInstance } from "fastify";
-import { configureApp } from "../../src/main.js";
+import { configureApp } from "../../src/core/configureApp";
+import "dotenv/config";
 
 describe("GraphQL API smoke tests", () => {
   let app: FastifyInstance;
