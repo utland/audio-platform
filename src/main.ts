@@ -17,7 +17,7 @@ export const configureApp = (enableLogger = false, config: BaseSchema) => {
   const fastify = Fastify({
     logger: enableLogger
       ? {
-          level: "debug",
+          level: config.NODE_ENV === "production" ? "info" : "debug",
           mixin() {
             const store = requestContextStorage.getStore();
             if (!store) return {};

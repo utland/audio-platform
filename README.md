@@ -38,6 +38,22 @@
 
 ## 4. Команди для запуску та перевірки
 
+Налаштуйте змінні середовища в кореневій папці у створеному файлі .env:
+
+```
+NODE_ENV=development
+PORT=3000
+POSTGRES_URL=postgresql://postgres:password@localhost:5439/audio-platform
+POSTGRES_TEST_URL=postgresql://postgres:password@localhost:5440/audio-platform-test
+
+POSTGRES_USER=postgres
+POSTGRES_PORT=5439
+POSTGRES_TEST_PORT=5440
+POSTGRES_PASSWORD=password
+POSTGRES_DB=audio-platform
+POSTGRES_TEST_DB=audio-platform-test
+```
+
 ```bash
 # Встановлення залежностей
 npm install
@@ -47,6 +63,9 @@ npm run lint
 
 # Перевірка форматування(Prettier)
 npm run format:check
+
+#Запуск контейнерів для запуску та тестування
+docker compose up -d
 
 # Перевірка компіляції TypeScript
 npm run build

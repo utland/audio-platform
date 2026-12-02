@@ -10,7 +10,7 @@ describe("GraphQL API smoke tests", () => {
       NODE_ENV: "test" as const,
       PORT: 0,
       HOST: "test",
-      POSTGRES_URL: "postgresql://postgres:password@localhost:5440/audio-platform-test"
+      POSTGRES_URL: process.env.POSTGRES_TEST_URL as string
     };
 
     app = configureApp(false, smokeConfig);
