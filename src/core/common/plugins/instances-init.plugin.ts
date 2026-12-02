@@ -2,24 +2,38 @@ import type { FastifyInstance } from "fastify";
 import fp from "fastify-plugin";
 import { CommandBus } from "../../../application/common/cqs-buses/command-bus.js";
 import { QueryBus } from "../../../application/common/cqs-buses/query-bus.js";
-import { InMemoryAlbumRepository } from "../../../infrastructure/in-memory/album/album.inmemory-repository.js";
-import { InMemoryArtistRepository } from "../../../infrastructure/in-memory/artist/artist.inmemory-repository.js";
-import { InMemoryPlaylistRepository } from "../../../infrastructure/in-memory/playlist/playlist.inmemory-repository.js";
-import { InMemoryTrackRepository } from "../../../infrastructure/in-memory/track/track.inmemory-repository.js";
-import { InMemoryUserRepository } from "../../../infrastructure/in-memory/user/user.inmemory-repository.js";
 import { JwtService } from "../../../infrastructure/external-services/jwt.service.js";
 import { MikroOrmUnitOfWork } from "../../../infrastructure/persistence/common/microorm-unit-of-work.js";
+import { MicroOrmArtistRepository } from "../../../infrastructure/persistence/artist/repositories/artist.microorm-repository.js";
+import { MicroOrmAlbumRepository } from "../../../infrastructure/persistence/album/repositories/album.microorm-repository.js";
+import { MicroOrmPlaylistRepository } from "../../../infrastructure/persistence/playlist/repositories/playlist.microorm-repository.js";
+import { MicroOrmTrackRepository } from "../../../infrastructure/persistence/track/repositories/track.microorm-repository.js";
+import { MicroOrmUserRepository } from "../../../infrastructure/persistence/user/repositories/user.microorm-repository.js";
+import { MicroOrmUserReadRepository } from "../../../infrastructure/persistence/user/repositories/user.microorm-read-repository.js";
+import { MicroOrmTrackReadRepository } from "../../../infrastructure/persistence/track/repositories/track.microorm-read-repository.js";
+import { MicroOrmPlaylistReadRepository } from "../../../infrastructure/persistence/playlist/repositories/playlist.microorm-read-repository.js";
+import { MicroOrmAlbumReadRepository } from "../../../infrastructure/persistence/album/repositories/album.microorm-read-repository.js";
+import { UserFactory } from "../../../domain/user/user.factory.js";
 
 declare module "fastify" {
   interface FastifyInstance {
     commandBus: CommandBus;
     queryBus: QueryBus;
     repositories: {
-      getArtistRepo: () => InMemoryArtistRepository;
-      getAlbumRepo: () => InMemoryAlbumRepository;
-      getPlaylistRepo: () => InMemoryPlaylistRepository;
-      getTrackRepo: () => InMemoryTrackRepository;
-      getUserRepo: () => InMemoryUserRepository;
+      getArtistRepo: () => MicroOrmArtistRepository;
+      getAlbumRepo: () => MicroOrmAlbumRepository;
+      getPlaylistRepo: () => MicroOrmPlaylistRepository;
+      getTrackRepo: () => MicroOrmTrackRepository;
+      getUserRepo: () => MicroOrmUserRepository;
+    };
+    readRepos: {
+      getUserReadRepo: () => MicroOrmUserReadRepository;
+      getTrackReadRepo: () => MicroOrmTrackReadRepository;
+      getPlaylistReadRepo: () => MicroOrmPlaylistReadRepository;
+      getAlbumReadRepo: () => MicroOrmAlbumReadRepository;
+    };
+    commonFactories: {
+      getUserFactory: () => UserFactory;
     };
     jwtService: JwtService;
     unitOfWork: MikroOrmUnitOfWork;
@@ -30,11 +44,18 @@ const InstancesInitPlugin = async (fastify: FastifyInstance) => {
   const commandBus = new CommandBus();
   const queryBus = new QueryBus();
 
-  const mikroOrmAlbumRepo = new InMemoryAlbumRepository();
-  const mikroOrmArtistRepo = new InMemoryArtistRepository();
-  const mikroOrmPlaylistRepo = new InMemoryPlaylistRepository();
-  const mikroOrmTrackRepo = new InMemoryTrackRepository();
-  const mikroOrmUserRepo = new InMemoryUserRepository();
+  const mikroOrmAlbumRepo = new MicroOrmAlbumRepository(fastify.orm.em);
+  const mikroOrmArtistRepo = new MicroOrmArtistRepository(fastify.orm.em);
+  const mikroOrmPlaylistRepo = new MicroOrmPlaylistRepository(fastify.orm.em);
+  const mikroOrmTrackRepo = new MicroOrmTrackRepository(fastify.orm.em);
+  const mikroOrmUserRepo = new MicroOrmUserRepository(fastify.orm.em);
+
+  const mikroOrmUserReadRepo = new MicroOrmUserReadRepository(fastify.orm.em);
+  const mikroOrmTrackReadRepo = new MicroOrmTrackReadRepository(fastify.orm.em);
+  const mikroOrmPlaylistReadRepo = new MicroOrmPlaylistReadRepository(fastify.orm.em);
+  const mikroOrmAlbumReadRepo = new MicroOrmAlbumReadRepository(fastify.orm.em);
+
+  const userFactory = new UserFactory();
 
   const jwtService = new JwtService();
   const unitOfWork = new MikroOrmUnitOfWork(fastify.orm);
@@ -54,6 +75,27 @@ const InstancesInitPlugin = async (fastify: FastifyInstance) => {
     },
     getUserRepo() {
       return mikroOrmUserRepo;
+    }
+  });
+
+  fastify.decorate("readRepos", {
+    getUserReadRepo() {
+      return mikroOrmUserReadRepo;
+    },
+    getTrackReadRepo() {
+      return mikroOrmTrackReadRepo;
+    },
+    getPlaylistReadRepo() {
+      return mikroOrmPlaylistReadRepo;
+    },
+    getAlbumReadRepo() {
+      return mikroOrmAlbumReadRepo;
+    }
+  });
+
+  fastify.decorate("commonFactories", {
+    getUserFactory() {
+      return userFactory;
     }
   });
 

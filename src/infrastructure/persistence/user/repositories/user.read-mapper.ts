@@ -9,6 +9,8 @@ export class UserReadMapper {
     dto.login = user.login;
     dto.avatar = user.avatar;
     dto.role = user.role;
+    dto.subscriptionsCount = 0;
+
     return dto;
   }
 

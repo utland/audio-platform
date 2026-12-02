@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { FastifyInstance } from "fastify";
 import { configureApp } from "../../src/main.js";
 
@@ -10,7 +10,7 @@ describe("GraphQL API smoke tests", () => {
       NODE_ENV: "test" as const,
       PORT: 0,
       HOST: "test",
-      POSTGRES_URL: "test-postgres-url"
+      POSTGRES_URL: "postgresql://postgres:password@localhost:5440/audio-platform-test"
     };
 
     app = configureApp(false, smokeConfig);
@@ -18,6 +18,10 @@ describe("GraphQL API smoke tests", () => {
   });
 
   afterEach(async () => {
+    await app.orm.schema.clear();
+  });
+
+  afterAll(async () => {
     await app.close();
   });
 

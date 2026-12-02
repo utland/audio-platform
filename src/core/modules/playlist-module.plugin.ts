@@ -7,11 +7,14 @@ import { AddTrackToPlaylistCommand } from "../../application/playlist/commands/a
 import { AddTrackToPlaylistHandler } from "../../application/playlist/commands/add-track-to-playlist/add-track-to-playlist.handler.js";
 import { RemoveTrackFromPlaylistCommand } from "../../application/playlist/commands/remove-track-from-playlist/remove-track-from-playlist.command.js";
 import { RemoveTrackFromPlaylistHandler } from "../../application/playlist/commands/remove-track-from-playlist/remove-track-from-playlist.handler.js";
+import { GetPlaylistTracksQuery } from "../../application/playlist/queries/get-playlist-tracks/get-playlist-tracks.query.js";
+import { GetPlaylistTracksHandler } from "../../application/playlist/queries/get-playlist-tracks/get-playlist-tracks.handler.js";
 
 const playlistModulePlugin = async (fastify: FastifyInstance) => {
   const playlistRepo = fastify.repositories.getPlaylistRepo();
   const trackRepo = fastify.repositories.getTrackRepo();
   const userRepo = fastify.repositories.getUserRepo();
+  const readRepo = fastify.readRepos.getPlaylistReadRepo();
   const playlistFactory = new PlaylistFactory(userRepo);
 
   fastify.commandBus.register(
@@ -26,6 +29,8 @@ const playlistModulePlugin = async (fastify: FastifyInstance) => {
     RemoveTrackFromPlaylistCommand,
     new RemoveTrackFromPlaylistHandler(playlistRepo)
   );
+
+  fastify.queryBus.register(GetPlaylistTracksQuery, new GetPlaylistTracksHandler(readRepo));
 };
 
 export default fp(playlistModulePlugin);

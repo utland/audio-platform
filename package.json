@@ -14,7 +14,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:smoke": "vitest run --reporter=verbose --testNamePattern=smoke.test",
+    "test:smoke": "trap 'docker compose rm -sfv postgres-test >/dev/null 2>&1' EXIT && docker compose up -d --wait postgres-test && vitest run smoke.test.ts",
     "prepare": "husky"
   },
   "lint-staged": {

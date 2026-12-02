@@ -37,7 +37,7 @@ export const configureApp = (enableLogger = false, config: BaseSchema) => {
     requestContextStorage.run({ businessProcessId }, done);
   });
 
-  if (config.NODE_ENV !== "test") fastify.register(databasePlugin, config);
+  fastify.register(databasePlugin, config);
   fastify.register(instancesInitPlugin);
   fastify.register(graphqlPlugin);
 

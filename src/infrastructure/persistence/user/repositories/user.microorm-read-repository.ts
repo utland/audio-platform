@@ -10,13 +10,16 @@ export class MicroOrmUserReadRepository implements IUserReadRepository {
   public async getProfile(userId: string): Promise<GetUserProfileDtoRes | null> {
     const query = `
             SELECT 
-                u.id,
-                u.email,
-                u.login,
-                u.avatar,
-                u.role
+              u.id,
+              u.email,
+              u.login,
+              u.avatar,
+              u.role,
+              COUNT(ua.id)::int AS subscriptions_count
             FROM "users" u
+            LEFT JOIN "user_artist" ua ON ua.user_id = u.id
             WHERE u.id = ?
+            GROUP BY u.id
         `;
 
     const result = await this.em.getConnection().execute(query, [userId]);

@@ -29,6 +29,7 @@ declare module "fastify" {
 const databasePlugin = async (fastify: FastifyInstance, dbConfig: DatabaseSchema) => {
   const orm = await MikroORM.init({
     driver: PostgreSqlDriver,
+    ensureDatabase: false,
     debug: ["query", "query-params"],
     colors: false,
     logger(message) {
@@ -50,6 +51,8 @@ const databasePlugin = async (fastify: FastifyInstance, dbConfig: DatabaseSchema
     ],
     extensions: [Migrator]
   });
+
+  await orm.em.getConnection().execute("SELECT now()");
 
   await orm.schema.ensureDatabase();
   await orm.schema.update();
