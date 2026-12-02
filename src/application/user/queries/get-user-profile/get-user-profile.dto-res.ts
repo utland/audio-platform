@@ -1,4 +1,4 @@
-import type { UserRole } from "../../../../domain/user/user.entity.js";
+import type { UserRole } from "../../../../domain/user/entities/user.entity";
 
 export class GetUserProfileDtoRes {
   id: string;

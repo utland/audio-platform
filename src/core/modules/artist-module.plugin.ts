@@ -1,8 +1,20 @@
 import type { FastifyInstance } from "fastify";
 import fp from "fastify-plugin";
+import { ArtistFactory } from "../../domain/artist/artist.factory.js";
+import { RegisterArtistCommand } from "../../application/artist/commands/register-artist/register-artist.command.js";
+import { RegisterArtistHandler } from "../../application/artist/commands/register-artist/register-artist.handler.js";
 
 const artistModulePlugin = async (fastify: FastifyInstance) => {
-  // Implementation of the artist module plugin
+  const userRepo = fastify.repositories.getUserRepo();
+  const artistRepo = fastify.repositories.getArtistRepo();
+  const mikroormUOW = fastify.unitOfWork;
+
+  const artistFactory = new ArtistFactory(userRepo);
+
+  fastify.commandBus.register(
+    RegisterArtistCommand,
+    new RegisterArtistHandler(userRepo, artistRepo, mikroormUOW, artistFactory)
+  );
 };
 
 export default fp(artistModulePlugin);

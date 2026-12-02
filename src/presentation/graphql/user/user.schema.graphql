@@ -1,9 +1,10 @@
 type Mutation {
-  registerUser(email: String!, login: String!, password: String!): MutationResult
+  registerUser(email: String!, login: String!, password: String!): MutationCreateResult
 }
 
 type Query {
-  getUserProfile(id: ID!): UserProfile
+  getUserProfile: UserProfile @auth(roles: [LISTENER, ADMIN, ARTIST])
+  loginUser(login: String!, password: String!): UserToken
 }
 
 type UserProfile {
@@ -13,4 +14,8 @@ type UserProfile {
   role: Role!
   avatar: String
   subscriptionsCount: Int!
+}
+
+type UserToken {
+  accessToken: String!
 }

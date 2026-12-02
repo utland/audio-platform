@@ -1,0 +1,15 @@
+type Artist {
+  id: ID!
+  stageName: String!
+  bio: String!
+  verified: Boolean!
+}
+
+type Mutation {
+  registerArtist(
+    login: String!
+    stageName: String!
+    bio: String
+    photoUrl: String
+  ): MutationCreateResult! @auth(roles: [ADMIN])
+}

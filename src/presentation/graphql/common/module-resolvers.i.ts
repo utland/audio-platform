@@ -18,6 +18,6 @@ export type Resolver<TArgs = any, TParent = any, TResult = any> = GraphQLFieldRe
 
 export interface ModuleResolvers {
   Query?: Record<string, Resolver>;
-  Mutation?: Record<string, Resolver<any, any, MutationReturnType>>;
+  Mutation?: Record<string, Resolver<any, any, any>>;
   [typeName: string]: Record<string, Resolver>;
 }

@@ -1,0 +1,22 @@
+type Track {
+  id: ID!
+  title: String!
+  durationSec: Int!
+  audioUrl: String!
+  playsCount: Int!
+}
+
+type Query {
+  getTrackById(id: ID!): Track!
+  listTracks(limit: Int = 20, offset: Int = 0): [Track!]!
+}
+
+type Mutation {
+  publishTrack(
+    title: String!
+    durationSec: Int!
+    audioUrl: String!
+    albumId: ID
+  ): MutationCreateResult! @auth(roles: [ARTIST])
+  recordTrackPlay(trackId: ID!): MutationResult!
+}

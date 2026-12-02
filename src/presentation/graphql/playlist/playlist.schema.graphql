@@ -1,0 +1,19 @@
+type Playlist {
+  id: ID!
+  title: String!
+  isPublic: Boolean!
+  tracks: [Track!]!
+}
+
+type Query {
+  getPlaylistWithTracks(id: ID!): Playlist!
+}
+
+type Mutation {
+  createPlaylist(title: String!, isPublic: Boolean = true): MutationCreateResult!
+    @auth(roles: [LISTENER, ADMIN, ARTIST])
+  addTrackToPlaylist(playlistId: ID!, trackId: ID!): MutationResult!
+    @auth(roles: [LISTENER, ADMIN, ARTIST])
+  removeTrackFromPlaylist(playlistId: ID!, trackId: ID!): MutationResult!
+    @auth(roles: [LISTENER, ADMIN, ARTIST])
+}

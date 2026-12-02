@@ -1,4 +1,4 @@
-import type { Playlist } from "./playlist.entity.js";
+import type { Playlist } from "./entity/playlist.entity";
 
 export interface IPlaylistRepository {
   findById(id: string): Promise<Playlist | null>;
