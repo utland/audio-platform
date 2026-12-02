@@ -9,8 +9,6 @@ export const artistResolver: ModuleResolvers = {
       const id = await context.fastify.commandBus.execute(
         new RegisterArtistCommand(
           args.login,
-          args.email,
-          args.pass,
           args.stageName,
           args.bio ? args.bio : "",
           args.photoUrl ? args.photoUrl : ""

@@ -32,9 +32,6 @@ declare module "fastify" {
       getPlaylistReadRepo: () => MicroOrmPlaylistReadRepository;
       getAlbumReadRepo: () => MicroOrmAlbumReadRepository;
     };
-    commonFactories: {
-      getUserFactory: () => UserFactory;
-    };
     jwtService: JwtService;
     unitOfWork: MikroOrmUnitOfWork;
   }
@@ -54,8 +51,6 @@ const InstancesInitPlugin = async (fastify: FastifyInstance) => {
   const mikroOrmTrackReadRepo = new MicroOrmTrackReadRepository(fastify.orm.em);
   const mikroOrmPlaylistReadRepo = new MicroOrmPlaylistReadRepository(fastify.orm.em);
   const mikroOrmAlbumReadRepo = new MicroOrmAlbumReadRepository(fastify.orm.em);
-
-  const userFactory = new UserFactory();
 
   const jwtService = new JwtService();
   const unitOfWork = new MikroOrmUnitOfWork(fastify.orm);
@@ -90,12 +85,6 @@ const InstancesInitPlugin = async (fastify: FastifyInstance) => {
     },
     getAlbumReadRepo() {
       return mikroOrmAlbumReadRepo;
-    }
-  });
-
-  fastify.decorate("commonFactories", {
-    getUserFactory() {
-      return userFactory;
     }
   });
 

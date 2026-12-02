@@ -8,8 +8,6 @@ type Artist {
 type Mutation {
   registerArtist(
     login: String!
-    email: String!
-    pass: String!
     stageName: String!
     bio: String
     photoUrl: String

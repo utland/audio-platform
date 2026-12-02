@@ -17,14 +17,13 @@ import { UnsubscribeFromArtistCommand } from "../../application/user/commands/un
 import { UpdateUserRoleHandler } from "../../application/user/commands/update-user-role/update-user-role.handler.js";
 import { UpdateUserRoleCommand } from "../../application/user/commands/update-user-role/update-user-role.command.js";
 import { UserFactory } from "../../domain/user/user.factory.js";
-import type { IUserReadRepository } from "../../application/user/ports/user.read-repository.i.js";
 import { BcryptService } from "../../infrastructure/external-services/bcrypt.service.js";
 
 const userModulePlugin = async (fastify: FastifyInstance) => {
   const commandBus = fastify.commandBus;
   const queryBus = fastify.queryBus;
   const userRepo = fastify.repositories.getUserRepo();
-  const userReadRepo: IUserReadRepository = fastify.readRepos.getUserReadRepo();
+  const userReadRepo = fastify.readRepos.getUserReadRepo();
 
   const userFactory = new UserFactory();
 

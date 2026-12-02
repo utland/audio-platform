@@ -9,12 +9,11 @@ const artistModulePlugin = async (fastify: FastifyInstance) => {
   const artistRepo = fastify.repositories.getArtistRepo();
   const mikroormUOW = fastify.unitOfWork;
 
-  const userFactory = fastify.commonFactories.getUserFactory();
   const artistFactory = new ArtistFactory(userRepo);
 
   fastify.commandBus.register(
     RegisterArtistCommand,
-    new RegisterArtistHandler(userRepo, artistRepo, mikroormUOW, artistFactory, userFactory)
+    new RegisterArtistHandler(userRepo, artistRepo, mikroormUOW, artistFactory)
   );
 };
 
