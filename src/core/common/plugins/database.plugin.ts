@@ -18,6 +18,7 @@ import { TrackUserSchema } from "../../../infrastructure/persistence/track/schem
 import { UserSchema } from "../../../infrastructure/persistence/user/schemas/user.schema";
 import { UserArtistSchema } from "../../../infrastructure/persistence/user/schemas/user-artist.schema";
 import { Migrator } from "@mikro-orm/migrations";
+import type { DatabaseSchema } from "../../config/base.schema";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -25,10 +26,15 @@ declare module "fastify" {
   }
 }
 
-const databasePlugin = async (fastify: FastifyInstance) => {
+const databasePlugin = async (fastify: FastifyInstance, dbConfig: DatabaseSchema) => {
   const orm = await MikroORM.init({
     driver: PostgreSqlDriver,
-    clientUrl: process.env.POSTGRES_URL as string,
+    debug: ["query", "query-params"],
+    colors: false,
+    logger(message) {
+      fastify.log.debug({ layer: "db" }, message);
+    },
+    clientUrl: dbConfig.POSTGRES_URL,
     entities: [
       BaseAggregateSchema,
       BaseLocalEntitySchema,

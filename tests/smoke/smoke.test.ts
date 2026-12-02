@@ -9,7 +9,8 @@ describe("GraphQL API smoke tests", () => {
     const smokeConfig = {
       NODE_ENV: "test" as const,
       PORT: 0,
-      HOST: "test"
+      HOST: "test",
+      POSTGRES_URL: "test-postgres-url"
     };
 
     app = configureApp(false, smokeConfig);

@@ -7,7 +7,8 @@
   "type": "module",
   "main": "main.js",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && tsc-alias -f && copyfiles -u 1 \"src/**/*.graphql\" dist",
+    "start": "node dist/main.js",
     "dev": "tsx watch src/main.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -49,13 +50,16 @@
     "@babel/core": "^8.1.4",
     "@babel/eslint-parser": "^8.1.2",
     "@babel/preset-typescript": "^8.0.7",
+    "copyfiles": "^2.4.1",
     "eslint": "^10.16.0",
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-boundaries": "^7.4.5",
+    "eslint-plugin-file-extension-in-import-ts": "^2.1.1",
     "globals": "^17.14.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",
+    "tsc-alias": "^1.9.12",
     "tsx": "^4.23.15"
   }
 }

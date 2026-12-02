@@ -10,7 +10,7 @@ export const PlaylistSchema = defineEntity({
   extends: BaseAggregateSchema,
   properties: {
     name: p.string(),
-    isPublic: p.string(),
+    isPublic: p.boolean(),
     imgUrl: p.text(),
     ownerId: p.string(),
     tracks: () => p.oneToMany(PlaylistTrackSchema).mappedBy("playlist")

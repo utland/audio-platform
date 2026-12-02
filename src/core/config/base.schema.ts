@@ -14,8 +14,13 @@ const serverSchema = Type.Object({
   HOST: Type.String({ default: "localhost" })
 });
 
-const baseSchema = Type.Intersect([databaseSchema, serverSchema]);
+const baseSchema = Type.Object({
+  ...databaseSchema.properties,
+  ...serverSchema.properties
+});
 
+export type DatabaseSchema = Static<typeof databaseSchema>;
+export type ServerSchema = Static<typeof serverSchema>;
 export type BaseSchema = Static<typeof baseSchema>;
 
 export const loadEnv = () => {

@@ -15,6 +15,7 @@ import { mergeTypeDefs } from "@graphql-tools/merge";
 import { makeExecutableSchema } from "@graphql-tools/schema";
 import { authDirective } from "../../../presentation/graphql/common/directives/auth.directive.js";
 import { contextHandler } from "../handlers/context.handler.js";
+import path from "node:path";
 
 export interface GraphQLPreExecutionContext {
   fastify: FastifyInstance;
@@ -42,7 +43,9 @@ const getGraphqlFiles = async (path: string): Promise<string[]> => {
 };
 
 const graphqlPlugin = async (fastify: FastifyInstance) => {
-  const graphqlFiles = await getGraphqlFiles("src/presentation/graphql");
+  const graphqlDir = path.resolve(import.meta.dirname, "../../../presentation/graphql");
+  const graphqlFiles = await getGraphqlFiles(graphqlDir);
+
   const mergedTypeDefs = mergeTypeDefs(graphqlFiles);
   const schema = makeExecutableSchema({
     typeDefs: mergedTypeDefs,
