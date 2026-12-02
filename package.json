@@ -14,6 +14,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:unit": "vitest run tests/unit-tests",
     "test:smoke": "trap 'docker compose rm -sfv postgres-test >/dev/null 2>&1' EXIT && docker compose up -d --wait postgres-test && vitest run smoke.test.ts",
     "prepare": "husky"
   },

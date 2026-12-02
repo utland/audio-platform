@@ -25,14 +25,10 @@ const userModulePlugin = async (fastify: FastifyInstance) => {
   const userRepo = fastify.repositories.getUserRepo();
   const userReadRepo = fastify.readRepos.getUserReadRepo();
 
-  const userFactory = new UserFactory();
-
   const bcryptService = new BcryptService();
+  const userFactory = new UserFactory(userRepo, bcryptService);
 
-  commandBus.register(
-    RegisterUserCommand,
-    new RegisterUserHandler(userRepo, bcryptService, userFactory)
-  );
+  commandBus.register(RegisterUserCommand, new RegisterUserHandler(userRepo, userFactory));
   queryBus.register(
     LoginUserQuery,
     new LoginUserHandler(userRepo, bcryptService, fastify.jwtService)
