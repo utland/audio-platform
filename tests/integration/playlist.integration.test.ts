@@ -89,7 +89,7 @@ describe("Integration: Playlist & Tracks Persistence", () => {
       new CreatePlaylistCommand("playlist", ownerId, true, "test")
     );
 
-    const ids = await entityBuilder.createTracks();
+    const ids = await entityBuilder.createTracks(4);
 
     await commandBus.execute<string>(new AddTrackToPlaylistCommand(playlistId, ids[0], ownerId));
     await commandBus.execute<string>(new AddTrackToPlaylistCommand(playlistId, ids[1], ownerId));

@@ -15,8 +15,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:unit": "vitest run tests/unit-tests",
-    "test:integration": "trap 'docker compose rm -sfv postgres-test >/dev/null 2>&1' EXIT && docker compose up -d --wait postgres-test && vitest run tests/integration",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "vitest run tests/e2e",
     "test:smoke": "trap 'docker compose rm -sfv postgres-test >/dev/null 2>&1' EXIT && docker compose up -d --wait postgres-test && vitest run smoke.test.ts",
+    "test": "trap 'docker compose rm -sfv postgres-test >/dev/null 2>&1' EXIT && docker compose up -d --wait postgres-test && vitest run",
     "prepare": "husky"
   },
   "lint-staged": {

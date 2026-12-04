@@ -1,5 +1,5 @@
 import { MikroORM } from "@mikro-orm/core";
-import { User } from "../../src/domain/user/entities/user.entity";
+import { User, UserRole } from "../../src/domain/user/entities/user.entity";
 import { Track } from "../../src/domain/track/entities/track.entity";
 import { Artist } from "../../src/domain/artist/entities/artist.entity";
 import { Album } from "../../src/domain/album/album.entity";
@@ -15,6 +15,19 @@ export class EntityBuild {
     await this.orm.em.flush();
 
     return user;
+  }
+
+  public async createArtist(login: string): Promise<string> {
+    const user = await this.orm.em.findOneOrFail(User, { login });
+    user.role = UserRole.ARTIST;
+    this.orm.em.persist(user);
+
+    const artist = new Artist("artist_profile", "test", "url", false, user.id);
+    this.orm.em.persist(artist);
+
+    await this.orm.em.flush();
+
+    return artist.id;
   }
 
   public async createTrack(): Promise<string> {
@@ -35,7 +48,7 @@ export class EntityBuild {
     return track.id;
   }
 
-  public async createTracks(): Promise<string[]> {
+  public async createTracks(amount: number = 1): Promise<string[]> {
     const user = new User("artist_email@.com", "artist_test", "password");
     this.orm.em.persist(user);
 
@@ -47,7 +60,7 @@ export class EntityBuild {
 
     const ids = [];
 
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < amount; i++) {
       const track = new Track(`test_track_${i}`, 200, 100, album.id, artist.id, "test_url");
       this.orm.em.persist(track);
       ids.push(track.id);

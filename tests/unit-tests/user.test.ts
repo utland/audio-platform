@@ -51,7 +51,7 @@ describe("User & UserFactory", () => {
         expect(user.isSubsribed("artist-1")).toBe(true);
         expect(user.subscriptions).toHaveLength(1);
         expect(user.subscriptions[0]?.artistId).toBe("artist-1");
-        expect(user.subscriptions[0]?.user).toBe(user);
+        expect(user.subscriptions[0]?.userId).toBe(user.id);
       });
 
       it("throws BadRequestException when subscribing to already subscribed artist", () => {

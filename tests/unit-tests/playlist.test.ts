@@ -33,7 +33,7 @@ describe("Playlist & PlaylistFactory", () => {
 
         expect(playlist.tracks).toHaveLength(1);
         expect(playlist.tracks[0]?.trackId).toBe("track-1");
-        expect(playlist.tracks[0]?.playlist).toBe(playlist);
+        expect(playlist.tracks[0]?.playlistId).toBe(playlist.id);
       });
 
       it("throws BadRequestException when adding duplicate track", () => {

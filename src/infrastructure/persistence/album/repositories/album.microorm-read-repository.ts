@@ -9,7 +9,6 @@ export class MicroOrmAlbumReadRepository implements IAlbumReadRepository {
     albumId: string,
     artistId?: string
   ): Promise<GetAlbumTracksDtoRes | null> {
-    console.log(albumId);
     const query = `
             SELECT 
                 a.id as "albumId",
@@ -30,7 +29,6 @@ export class MicroOrmAlbumReadRepository implements IAlbumReadRepository {
         `;
 
     const result = await this.em.getConnection().execute(query);
-    console.log(result);
     if (!result || result.length === 0) return null;
 
     return AlbumReadMapper.mapToGetAlbumWithTracks(result);

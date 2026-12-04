@@ -18,6 +18,7 @@ export const albumResolver: ModuleResolvers = {
       context: GraphQLPreExecutionContext
     ) => {
       const userId = context.user!.id;
+
       const id = await context.fastify.commandBus.execute(
         new CreateAlbumCommand(args.title, args.releaseYear, userId, args.coverUrl ?? "")
       );
