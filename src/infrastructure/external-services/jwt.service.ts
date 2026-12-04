@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 
 export class JwtService implements ITokenService {
   public async register(payload: any): Promise<string> {
-    const token = await jwt.sign(payload, "secret", { expiresIn: "1h" });
+    const token = await jwt.sign(payload, "secret", { expiresIn: "1d" });
     return token;
   }
 

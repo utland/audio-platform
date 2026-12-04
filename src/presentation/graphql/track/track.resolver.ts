@@ -19,7 +19,7 @@ export const trackResolver: ModuleResolvers = {
   Mutation: {
     publishTrack: async (_parent, args: GraphqlPublishTrackArgs, context) => {
       const id = await context.fastify.commandBus.execute(
-        new PublishTrackCommand(args.title, args.durationSec, args.audioUrl, "", args.albumId ?? "")
+        new PublishTrackCommand(args.title, args.durationSec, args.audioUrl, args.albumId)
       );
 
       return { message: "Track is successfully published", id };

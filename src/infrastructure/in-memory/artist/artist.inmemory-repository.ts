@@ -3,6 +3,9 @@ import type { IArtistRepository } from "../../../domain/artist/artist.repository
 import { InMemoryDbMock } from "../db-mock.js";
 
 export class InMemoryArtistRepository implements IArtistRepository {
+  findByUserId(userId: string): Promise<Artist | null> {
+    throw new Error("Method not implemented.");
+  }
   public async findById(id: string): Promise<Artist | null> {
     return InMemoryDbMock.artists.find((artist) => artist.id === id) ?? null;
   }

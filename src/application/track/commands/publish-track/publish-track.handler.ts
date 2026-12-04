@@ -15,7 +15,6 @@ export class PublishTrackHandler implements Command {
       duration: dto.durationSec,
       views: 0,
       albumId: dto.albumId,
-      artistId: dto.artistId,
       audioUrl: dto.audioUrl
     });
 

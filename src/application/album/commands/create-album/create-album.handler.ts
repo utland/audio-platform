@@ -13,7 +13,7 @@ export class CreateAlbumHandler implements Command {
     const album = await this.albumFactory.create({
       title: dto.title,
       releaseYear: new Date(dto.releaseYear, 0, 1),
-      artistId: dto.artistId,
+      userId: dto.userId,
       albumCoverUrl: dto.coverUrl
     });
 

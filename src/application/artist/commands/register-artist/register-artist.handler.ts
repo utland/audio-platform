@@ -22,9 +22,6 @@ export class RegisterArtistHandler implements Command {
 
       const user = await this.userRepo.findByLogin(login);
       if (!user) throw new NotFoundException("User not found");
-      if (user.role === UserRole.ARTIST) {
-        throw new ConflictException("User is already an artist");
-      }
 
       user.setRole(UserRole.ARTIST);
       await this.userRepo.save(user);

@@ -8,26 +8,23 @@ export class MicroOrmPlaylistReadRepository implements IPlaylistReadRepository {
 
   public async getPlaylistTracks(playlistId: string): Promise<GetPlaylistTracksDtoRes | null> {
     const query = `
-            SELECT 
-                p.name,
-                p.owner_id as "ownerId",
-                p.is_public as "isPublic",
-                p.img_url as "imgUrl",
-                p.tracks,
-                t.id as "trackId",
-                t.title as "trackTitle",
-                t.views
-            FROM playlist p
-            LEFT JOIN LATERAL (
-                SELECT id, title, views
-                FROM track
-                WHERE id = ANY(p.tracks)
-            ) t ON true
-            WHERE p.id = $1
-            ORDER BY ARRAY_POSITION(p.trackIds, t.id) NULLS LAST
-        `;
+        SELECT
+        p.id,
+        p.name,
+        p.owner_id AS "ownerId",
+        p.is_public AS "isPublic",
+        p.img_url AS "imgUrl",
+        t.id AS "trackId",
+        t.title AS "trackTitle",
+        t.views
+      FROM playlists p
+      LEFT JOIN playlist_track pt ON pt.playlist_id = p.id
+      LEFT JOIN tracks t ON t.id = pt.track_id
+      WHERE p.id = '${playlistId}'
+      ORDER BY pt.date_added ASC NULLS LAST
+    `;
 
-    const result = await this.em.getConnection().execute(query, [playlistId]);
+    const result = await this.em.getConnection().execute(query);
     if (!result || result.length === 0) return null;
 
     return PlaylistReadMapper.mapToGetPlaylistTracks(result);

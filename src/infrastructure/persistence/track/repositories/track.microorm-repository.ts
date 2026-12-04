@@ -6,7 +6,7 @@ export class MicroOrmTrackRepository implements ITrackRepository {
   constructor(private readonly em: EntityManager) {}
 
   public async findById(id: string): Promise<Track | null> {
-    const track = await this.em.findOne(Track, { id });
+    const track = await this.em.findOne(Track, { id }, { populate: ["users"] });
     if (!track) return null;
 
     return track;

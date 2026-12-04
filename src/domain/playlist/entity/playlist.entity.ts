@@ -3,7 +3,7 @@ import { AggregateRoot } from "../../common/domain-objects/aggregate";
 import { PlaylistTrack } from "./playlist-track.entity";
 
 export class Playlist extends AggregateRoot {
-  tracks: PlaylistTrack[];
+  public tracks: PlaylistTrack[];
 
   constructor(
     public name: string,

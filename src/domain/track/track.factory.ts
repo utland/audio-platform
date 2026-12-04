@@ -9,7 +9,6 @@ type TrackFactoryArgs = {
   duration: number;
   views: number;
   albumId: string;
-  artistId: string;
   audioUrl: string;
 };
 
@@ -20,14 +19,11 @@ export class TrackFactory implements DomainFactory<Track> {
   ) {}
 
   public async create(args: TrackFactoryArgs): Promise<Track> {
-    const { title, duration, views, albumId, artistId, audioUrl } = args;
+    const { title, duration, views, albumId, audioUrl } = args;
 
     const album = await this.albumRepository.findById(albumId);
     if (!album) throw new NotFoundException("Album not found");
 
-    const artist = await this.artistRepository.findById(artistId);
-    if (!artist) throw new NotFoundException("Artist not found");
-
-    return new Track(title, duration, views, albumId, artistId, audioUrl);
+    return new Track(title, duration, views, albumId, album.artistId, audioUrl);
   }
 }

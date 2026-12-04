@@ -8,6 +8,6 @@ export class GetPlaylistTracksDtoRes {
   name: string;
   ownerId: string;
   isPublic: boolean;
-  imgUrl?: string;
+  imgUrl: string;
   tracks: TrackBriefInfoDto[];
 }
