@@ -3,7 +3,7 @@ import { AggregateRoot } from "../../common/domain-objects/aggregate";
 import { TrackUser } from "./track-user.entity";
 
 export class Track extends AggregateRoot {
-  private likedTracks: TrackUser[];
+  public users: TrackUser[];
 
   constructor(
     public title: string,
@@ -17,7 +17,7 @@ export class Track extends AggregateRoot {
 
     this.checkDuration();
 
-    this.likedTracks = [];
+    this.users = [];
   }
 
   public checkDuration(): void {
@@ -31,7 +31,7 @@ export class Track extends AggregateRoot {
   }
 
   public isUserLiked(userId: string): boolean {
-    return this.likedTracks.some((item) => item.userId === userId);
+    return this.users.some((item) => item.userId === userId);
   }
 
   public addLike(userId: string): void {
@@ -39,8 +39,8 @@ export class Track extends AggregateRoot {
       throw new ConflictException("This track has been liked already");
     }
 
-    const likedTrack = new TrackUser(userId, this);
-    this.likedTracks.push(likedTrack);
+    const likedTrack = new TrackUser(userId, this.id);
+    this.users.push(likedTrack);
   }
 
   public removeLike(userId: string): void {
@@ -48,6 +48,6 @@ export class Track extends AggregateRoot {
       throw new ConflictException("This track has not been liked");
     }
 
-    this.likedTracks.filter((item) => item.userId !== userId);
+    this.users.filter((item) => item.userId !== userId);
   }
 }

@@ -14,7 +14,12 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:unit": "vitest run tests/unit-tests",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "vitest run tests/e2e",
     "test:smoke": "trap 'docker compose rm -sfv postgres-test >/dev/null 2>&1' EXIT && docker compose up -d --wait postgres-test && vitest run smoke.test.ts",
+    "test": "trap 'docker compose rm -sfv postgres-test >/dev/null 2>&1' EXIT && docker compose up -d --wait postgres-test && vitest run",
+    "mutation": "npx stryker run",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -50,6 +55,8 @@
     "@babel/core": "^8.1.4",
     "@babel/eslint-parser": "^8.1.2",
     "@babel/preset-typescript": "^8.0.7",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "copyfiles": "^2.4.1",
     "eslint": "^10.16.0",
     "eslint-import-resolver-typescript": "^4.4.5",

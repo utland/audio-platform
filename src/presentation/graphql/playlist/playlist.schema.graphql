@@ -1,8 +1,15 @@
+type PlaylistTrack {
+  title: String
+  views: Int
+  trackId: String
+}
+
 type Playlist {
-  id: ID!
-  title: String!
+  name: String!
+  ownerId: String!
   isPublic: Boolean!
-  tracks: [Track!]!
+  imgUrl: String!
+  tracks: [PlaylistTrack!]!
 }
 
 type Query {
@@ -10,7 +17,7 @@ type Query {
 }
 
 type Mutation {
-  createPlaylist(title: String!, isPublic: Boolean = true): MutationCreateResult!
+  createPlaylist(title: String!, isPublic: Boolean = true, imgUrl: String): MutationCreateResult!
     @auth(roles: [LISTENER, ADMIN, ARTIST])
   addTrackToPlaylist(playlistId: ID!, trackId: ID!): MutationResult!
     @auth(roles: [LISTENER, ADMIN, ARTIST])

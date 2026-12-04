@@ -1,3 +1,3 @@
 export interface Command {
-  handle(...args: any[]): Promise<void | string>;
+  handle(...args: any[]): Promise<any>;
 }

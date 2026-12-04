@@ -5,7 +5,7 @@ export class SocialLink extends LocalEnity {
   constructor(
     public platform: string,
     public url: string,
-    public artist: Artist
+    public artistId: string
   ) {
     super();
   }

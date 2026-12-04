@@ -41,7 +41,7 @@ export class User extends AggregateRoot {
       throw new BadRequestException("Already subscribed to this artist");
     }
 
-    const sub = new UserArtist(artistId, this);
+    const sub = new UserArtist(artistId, this.id);
     this.subscriptions.push(sub);
   }
 

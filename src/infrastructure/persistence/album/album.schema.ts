@@ -10,7 +10,7 @@ export const AlbumSchema = defineEntity({
   properties: {
     title: p.string(),
     releaseDate: p.date(),
-    imgUrl: p.text(),
+    imgUrl: p.text().nullable(),
     isClosed: p.boolean().default(true),
     artistId: p.string()
   }

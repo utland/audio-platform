@@ -13,12 +13,12 @@ import { ArtistSchema } from "../../../infrastructure/persistence/artist/schemas
 import { SocialLinkSchema } from "../../../infrastructure/persistence/artist/schemas/social-link.schema";
 import { PlaylistSchema } from "../../../infrastructure/persistence/playlist/schemas/playlist.schema";
 import { PlaylistTrackSchema } from "../../../infrastructure/persistence/playlist/schemas/playlist-track.schema";
-import { TrackSchema } from "../../../infrastructure/persistence/track/schemas/track.shema";
 import { TrackUserSchema } from "../../../infrastructure/persistence/track/schemas/track-user.schema";
 import { UserSchema } from "../../../infrastructure/persistence/user/schemas/user.schema";
 import { UserArtistSchema } from "../../../infrastructure/persistence/user/schemas/user-artist.schema";
 import { Migrator } from "@mikro-orm/migrations";
 import type { BaseSchema } from "../../config/base.schema";
+import { TrackSchema } from "../../../infrastructure/persistence/track/schemas/track.shema";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -30,6 +30,7 @@ const databasePlugin = async (fastify: FastifyInstance, config: BaseSchema) => {
   const orm = await MikroORM.init({
     driver: PostgreSqlDriver,
     ensureDatabase: false,
+    allowGlobalContext: config.NODE_ENV === "test",
     debug: config.NODE_ENV === "production" ? false : ["query", "query-params"],
     colors: false,
     logger(message) {
@@ -42,10 +43,10 @@ const databasePlugin = async (fastify: FastifyInstance, config: BaseSchema) => {
       AlbumSchema,
       ArtistSchema,
       SocialLinkSchema,
-      PlaylistSchema,
-      PlaylistTrackSchema,
       TrackSchema,
       TrackUserSchema,
+      PlaylistSchema,
+      PlaylistTrackSchema,
       UserSchema,
       UserArtistSchema
     ],

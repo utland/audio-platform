@@ -1,9 +1,15 @@
+type TrackAlbum {
+  trackId: ID!
+  title: String!
+  views: Int!
+}
+
 type Album {
   id: ID!
   title: String!
-  releaseYear: Int!
-  coverUrl: String
-  tracks: [Track!]!
+  releaseDate: String!
+  imageUrl: String
+  tracks: [TrackAlbum!]!
 }
 
 type Query {

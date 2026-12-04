@@ -7,7 +7,7 @@ export class CommandBus {
     this.map.set(command, handler);
   }
 
-  public async execute(command: any): Promise<any> {
+  public async execute<T = any>(command: any): Promise<T> {
     const handler = this.map.get(command.constructor);
     if (!handler) throw new Error("This handler doesn't exist");
 

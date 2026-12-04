@@ -25,7 +25,8 @@ export class InMemoryPlaylistReadRepository implements IPlaylistReadRepository {
       name: playlist.name,
       ownerId: playlist.ownerId,
       isPublic: playlist.isPublic,
-      tracks
+      tracks,
+      imgUrl: ""
     };
 
     if (playlist.imgUrl !== undefined) result.imgUrl = playlist.imgUrl;

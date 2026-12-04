@@ -4,7 +4,7 @@ import type { User } from "./user.entity";
 export class UserArtist extends LocalEnity {
   constructor(
     public artistId: string,
-    public user: User
+    public userId: string
   ) {
     super();
   }

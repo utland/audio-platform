@@ -10,7 +10,7 @@ export const PlaylistTrackSchema = defineEntity({
   extends: BaseLocalEntitySchema,
   properties: {
     trackId: p.string(),
-    playlist: () => p.manyToOne(PlaylistSchema),
+    playlistId: p.string(),
     dateAdded: p.date()
   }
 });

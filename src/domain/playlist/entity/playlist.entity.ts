@@ -16,18 +16,18 @@ export class Playlist extends AggregateRoot {
   }
 
   public addTrack(trackId: string): void {
-    const isAdded = this.tracks.some((item) => trackId === item.id);
+    const isAdded = this.tracks.some((item) => trackId === item.trackId);
     if (isAdded) throw new BadRequestException("Track already exists in this playlist");
 
-    const playlistTrack = new PlaylistTrack(trackId, this);
+    const playlistTrack = new PlaylistTrack(trackId, this.id);
     this.tracks.push(playlistTrack);
   }
 
   public removeTrack(trackId: string): void {
-    const isAdded = this.tracks.some((item) => trackId === item.id);
+    const isAdded = this.tracks.some((item) => trackId === item.trackId);
     if (!isAdded) throw new BadRequestException("Track not found in this playlist");
 
-    this.tracks = this.tracks.filter((item) => item.id !== trackId);
+    this.tracks = this.tracks.filter((item) => item.trackId !== trackId);
   }
 
   public toggleVisibility(): void {

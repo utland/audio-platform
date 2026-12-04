@@ -1,6 +1,5 @@
 import type { ArtistFactory } from "../../../../domain/artist/artist.factory.js";
 import type { IArtistRepository } from "../../../../domain/artist/artist.repository.i.js";
-import { ConflictException } from "../../../../domain/common/domain-errors/conflict.exception.js";
 import { NotFoundException } from "../../../../domain/common/domain-errors/not-found.exception.js";
 import type { UnitOfWorkPort } from "../../../../domain/common/interfaces/unit-of-work.i.js";
 import { UserRole } from "../../../../domain/user/entities/user.entity.js";
@@ -22,15 +21,12 @@ export class RegisterArtistHandler implements Command {
 
       const user = await this.userRepo.findByLogin(login);
       if (!user) throw new NotFoundException("User not found");
-      if (user.role === UserRole.ARTIST) {
-        throw new ConflictException("User is already an artist");
-      }
 
       user.setRole(UserRole.ARTIST);
       await this.userRepo.save(user);
 
       const artist = await this.artistFactory.create({
-        userId: user.id,
+        user,
         name: stageName,
         bio,
         photoUrl
