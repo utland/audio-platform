@@ -149,13 +149,13 @@ describe("User & UserFactory", () => {
       userRepo.findByEmail = vi.fn().mockResolvedValue({ id: "existing-user" } as User);
       const factory = new UserFactory(userRepo, passwordService);
 
-      await expect(
-        factory.create({
-          email: "taken@example.com",
-          login: "new_login",
-          password: "plain_password"
-        })
-      ).rejects.toThrow(ConflictException);
+      const factoryArgs = {
+        email: "taken@example.com",
+        login: "new_login",
+        password: "plain_password"
+      };
+      await expect(factory.create(factoryArgs)).rejects.toThrow(ConflictException);
+      await expect(factory.create(factoryArgs)).rejects.toThrow("Email already in use");
 
       expect(userRepo.findByLogin).not.toHaveBeenCalled();
       expect(passwordService.hash).not.toHaveBeenCalled();
@@ -165,13 +165,13 @@ describe("User & UserFactory", () => {
       userRepo.findByLogin = vi.fn().mockResolvedValue({ id: "existing-user" } as User);
       const factory = new UserFactory(userRepo, passwordService);
 
-      await expect(
-        factory.create({
-          email: "free@example.com",
-          login: "taken_login",
-          password: "plain_password"
-        })
-      ).rejects.toThrow(ConflictException);
+      const factoryArgs = {
+        email: "free@example.com",
+        login: "taken_login",
+        password: "plain_password"
+      };
+      await expect(factory.create(factoryArgs)).rejects.toThrow(ConflictException);
+      await expect(factory.create(factoryArgs)).rejects.toThrow("Login already in use");
 
       expect(passwordService.hash).not.toHaveBeenCalled();
     });

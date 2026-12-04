@@ -8,7 +8,7 @@
 
 ## 2. Початкові результати (до підсилення тестів)
 
-![Початковий звіт StrykerJS](./screenshots/init.png)
+![Початковий звіт StrykerJS](./screenshots/before.png)
 
 ## 3. Класифікація вижилих мутантів
 
@@ -21,3 +21,5 @@
 |  5  | `src/domain/user/user.factory.ts`      | Login already in use        | Прийнятний        | в тестах ми перевіряємо помилку за її типом (NotFound, BadRequest, Conflict), а message не так важливий |
 
 ## 4. Результати після підсилення тестів
+
+![Кінцквий звіт StrykerJS](./screenshots/after.png)

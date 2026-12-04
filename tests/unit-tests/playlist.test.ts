@@ -64,6 +64,14 @@ describe("Playlist & PlaylistFactory", () => {
         expect(() => playlist.removeTrack("track-999")).toThrow(BadRequestException);
         expect(() => playlist.removeTrack("track-999")).toThrow("Track not found in this playlist");
       });
+
+      it("throws BadRequestException when track is not found in non-empty playlist", () => {
+        const playlist = new Playlist("Mix", "user-1");
+        playlist.addTrack("track-1");
+
+        expect(() => playlist.removeTrack("track-2")).toThrow(BadRequestException);
+        expect(() => playlist.removeTrack("track-2")).toThrow("Track not found in this playlist");
+      });
     });
 
     describe("toggleVisibility", () => {
@@ -132,14 +140,14 @@ describe("Playlist & PlaylistFactory", () => {
       userRepo.findById = vi.fn().mockResolvedValue(null);
       const factory = new PlaylistFactory(userRepo);
 
-      await expect(
-        factory.create({
-          name: "Orphan Playlist",
-          ownerId: "missing-user",
-          imgUrl: undefined,
-          isPublic: false
-        })
-      ).rejects.toThrow(NotFoundException);
+      const factoryArgs = {
+        name: "Orphan Playlist",
+        ownerId: "missing-user",
+        imgUrl: undefined,
+        isPublic: false
+      };
+      await expect(factory.create(factoryArgs)).rejects.toThrow(NotFoundException);
+      await expect(factory.create(factoryArgs)).rejects.toThrow("User not found");
     });
   });
 });
