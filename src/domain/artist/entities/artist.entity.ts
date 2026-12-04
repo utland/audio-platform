@@ -14,12 +14,21 @@ export class Artist extends AggregateRoot {
   ) {
     super();
     this.socialLinks = [];
+
+    this.checkNameLength();
   }
 
   public updateProfile(name: string, bio: string, photoUrl: string): void {
+    this.checkNameLength();
     this.name = name;
     this.bio = bio;
     this.photoUrl = photoUrl;
+  }
+
+  public checkNameLength(): void {
+    if (this.name.length < 3 || this.name.length > 20) {
+      throw new BadRequestException("Artist name must be between 3 and 10 characters");
+    }
   }
 
   public addSocialLink(platform: string, url: string): void {
@@ -27,7 +36,7 @@ export class Artist extends AggregateRoot {
       throw new BadRequestException(`Social link for ${platform} already exists`);
     }
 
-    const socialLink = new SocialLink(platform, url, this);
+    const socialLink = new SocialLink(platform, url, this.id);
     this.socialLinks.push(socialLink);
   }
 

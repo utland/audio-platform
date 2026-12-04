@@ -39,7 +39,7 @@ export class Track extends AggregateRoot {
       throw new ConflictException("This track has been liked already");
     }
 
-    const likedTrack = new TrackUser(userId, this);
+    const likedTrack = new TrackUser(userId, this.id);
     this.users.push(likedTrack);
   }
 
