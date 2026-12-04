@@ -30,6 +30,7 @@ const databasePlugin = async (fastify: FastifyInstance, config: BaseSchema) => {
   const orm = await MikroORM.init({
     driver: PostgreSqlDriver,
     ensureDatabase: false,
+    allowGlobalContext: config.NODE_ENV === "test",
     debug: config.NODE_ENV === "production" ? false : ["query", "query-params"],
     colors: false,
     logger(message) {

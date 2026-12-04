@@ -1,12 +1,11 @@
 import { LocalEnity } from "../../common/domain-objects/local-entity";
-import type { Playlist } from "./playlist.entity";
 
 export class PlaylistTrack extends LocalEnity {
   dateAdded: Date;
 
   constructor(
     public trackId: string,
-    public playlist: Playlist
+    public playlistId: string
   ) {
     super();
     this.dateAdded = new Date();

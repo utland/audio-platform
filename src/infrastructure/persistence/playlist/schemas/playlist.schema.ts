@@ -12,16 +12,6 @@ export const PlaylistSchema = defineEntity({
     name: p.string(),
     isPublic: p.boolean(),
     imgUrl: p.text(),
-    ownerId: p.string(),
-    tracks: () => p.oneToMany(PlaylistTrackSchema).mappedBy("playlist")
-  },
-  hooks: {
-    onLoad: [
-      ({ entity }) => {
-        if (entity.tracks instanceof Collection) {
-          entity.tracks = entity.tracks.getItems();
-        }
-      }
-    ]
+    ownerId: p.string()
   }
 });

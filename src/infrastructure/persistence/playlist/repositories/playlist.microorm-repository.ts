@@ -1,4 +1,4 @@
-import type { EntityManager } from "@mikro-orm/postgresql";
+import { Collection, type EntityManager } from "@mikro-orm/postgresql";
 import type { IPlaylistRepository } from "../../../../domain/playlist/playlist.repository.i";
 import { Playlist } from "../../../../domain/playlist/entity/playlist.entity";
 import { PlaylistTrack } from "../../../../domain/playlist/entity/playlist-track.entity";
@@ -7,18 +7,22 @@ export class MicroOrmPlaylistRepository implements IPlaylistRepository {
   constructor(private readonly em: EntityManager) {}
 
   public async findById(id: string): Promise<Playlist | null> {
-    const playlist = await this.em.findOne(Playlist, { id }, { populate: ["tracks"] });
+    const playlist = await this.em.findOne(Playlist, { id });
     if (!playlist) return null;
+
+    const tracks = await this.em.find(PlaylistTrack, { playlistId: playlist.id });
+    playlist.tracks = tracks;
 
     return playlist;
   }
 
   public async save(playlist: Playlist): Promise<void> {
-    this.em.persist(playlist);
+    await this.em.nativeDelete(PlaylistTrack, {
+      playlistId: playlist.id,
+      id: { $nin: playlist.tracks.map((t) => t.id) }
+    });
 
-    for (const track of playlist.tracks as unknown as Iterable<PlaylistTrack>) {
-      this.em.persist(track);
-    }
+    this.em.persist([playlist, ...playlist.tracks]);
 
     await this.em.flush();
   }

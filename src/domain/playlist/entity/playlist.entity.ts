@@ -3,7 +3,7 @@ import { AggregateRoot } from "../../common/domain-objects/aggregate";
 import { PlaylistTrack } from "./playlist-track.entity";
 
 export class Playlist extends AggregateRoot {
-  public tracks: PlaylistTrack[];
+  tracks: PlaylistTrack[];
 
   constructor(
     public name: string,
@@ -19,7 +19,7 @@ export class Playlist extends AggregateRoot {
     const isAdded = this.tracks.some((item) => trackId === item.trackId);
     if (isAdded) throw new BadRequestException("Track already exists in this playlist");
 
-    const playlistTrack = new PlaylistTrack(trackId, this);
+    const playlistTrack = new PlaylistTrack(trackId, this.id);
     this.tracks.push(playlistTrack);
   }
 
