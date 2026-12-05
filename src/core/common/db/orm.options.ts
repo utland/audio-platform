@@ -36,7 +36,8 @@ export const createOrmOptions = (postgresUrl: string, mode: MigrationMode = "sch
     ],
     extensions: [Migrator],
     migrations: {
-      path: isData ? "src/core/common/db/migrations-data" : "src/core/common/db/migrations",
+      path: isData ? "dist/core/common/db/migrations-data" : "dist/core/common/db/migrations",
+      pathTs: isData ? "src/core/common/db/migrations-data" : "src/core/common/db/migrations",
       tableName: isData ? "mikro_orm_data_migrations" : "mikro_orm_migrations",
       transactional: !isData,
       allOrNothing: !isData,
