@@ -10,6 +10,9 @@ export class EntityBuild {
   public async createUser(login = "user_test", email = "test_email@com"): Promise<User> {
     const user = new User(email, login, "password");
 
+    const isExistingUser = await this.orm.em.findOne(User, { login });
+    if (isExistingUser) return isExistingUser;
+
     this.orm.em.persist(user);
 
     await this.orm.em.flush();
@@ -19,6 +22,10 @@ export class EntityBuild {
 
   public async createArtist(login: string): Promise<string> {
     const user = await this.orm.em.findOneOrFail(User, { login });
+
+    const isExistingArtist = await this.orm.em.findOne(Artist, { userId: user.id });
+    if (isExistingArtist) return isExistingArtist.id;
+
     user.role = UserRole.ARTIST;
     this.orm.em.persist(user);
 
@@ -28,24 +35,6 @@ export class EntityBuild {
     await this.orm.em.flush();
 
     return artist.id;
-  }
-
-  public async createTrack(): Promise<string> {
-    const user = new User("artist_email@.com", "artist_test", "password");
-    this.orm.em.persist(user);
-
-    const artist = new Artist("artist_profile", "test", "url", false, user.id);
-    this.orm.em.persist(artist);
-
-    const album = new Album("album", new Date("2025-01-01"), artist.id, "url");
-    this.orm.em.persist(album);
-
-    const track = new Track("test_track", 200, 100, album.id, artist.id, "test_url");
-    this.orm.em.persist(track);
-
-    await this.orm.em.flush();
-
-    return track.id;
   }
 
   public async createTracks(amount: number = 1): Promise<string[]> {

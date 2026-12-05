@@ -8,7 +8,7 @@ export const TrackSchema = defineEntity({
   tableName: "tracks",
   extends: BaseAggregateSchema,
   properties: {
-    title: p.string(),
+    title: p.string().index("idx_tracks_title"),
     duration: p.float(),
     views: p.float().default(0),
     audioUrl: p.text(),

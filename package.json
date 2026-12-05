@@ -20,7 +20,14 @@
     "test:smoke": "trap 'docker compose rm -sfv postgres-test >/dev/null 2>&1' EXIT && docker compose up -d --wait postgres-test && vitest run smoke.test.ts",
     "test": "trap 'docker compose rm -sfv postgres-test >/dev/null 2>&1' EXIT && docker compose up -d --wait postgres-test && vitest run",
     "mutation": "npx stryker run",
-    "prepare": "husky"
+    "prepare": "husky",
+    "migrate:create": "tsx src/core/common/db/migrate.ts create",
+    "migrate:up": "tsx src/core/common/db/migrate.ts up",
+    "migrate:down": "tsx src/core/common/db/migrate.ts down",
+    "migrate:data:create": "tsx src/core/common/db/migrate.ts create --data",
+    "migrate:data:up": "tsx src/core/common/db/migrate.ts up --data",
+    "migrate:data:down": "tsx src/core/common/db/migrate.ts down --data",
+    "db:seed": "tsx tests/config/db-seed.ts"
   },
   "lint-staged": {
     "*.{ts,js,json,graphql,md}": [

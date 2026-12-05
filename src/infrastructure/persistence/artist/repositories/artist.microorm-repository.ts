@@ -17,8 +17,11 @@ export class MicroOrmArtistRepository implements IArtistRepository {
   }
 
   public async findById(id: string): Promise<Artist | null> {
-    const artist = await this.em.findOne(Artist, { id }, { populate: ["socialLinks"] });
+    const artist = await this.em.findOne(Artist, { id });
     if (!artist) return null;
+
+    const socials = await this.em.find(SocialLink, { artistId: artist.id });
+    artist.socialLinks = socials;
 
     return artist;
   }

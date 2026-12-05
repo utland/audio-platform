@@ -8,8 +8,8 @@ export const UserSchema = defineEntity({
   tableName: "users",
   extends: BaseAggregateSchema,
   properties: {
-    email: p.string().unique(),
-    login: p.string().unique(),
+    email: p.string().unique().index("idx_users_email"),
+    login: p.string().unique().index("idx_users_login"),
     passwordHash: p.string(),
     avatar: p.string().nullable(),
     role: p.enum(UserRole).default(UserRole.LISTENER)

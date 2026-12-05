@@ -1,6 +1,6 @@
 import type { GraphQLSchema } from "graphql";
 import { mapSchema, MapperKind, getDirective } from "@graphql-tools/utils";
-import { getRequestContext, type UserContext } from "../../../../core/common/request-context";
+import { getRequestContext, type UserContext } from "../../../../core/config/request-context";
 import { UnauthorizedException } from "../../../../domain/common/domain-errors/unauthorized.exception";
 import { ForbiddenException } from "../../../../domain/common/domain-errors/forbidden.exception";
 import type { GraphQLPreExecutionContext } from "../../../../core/common/plugins/graphql.plugin";

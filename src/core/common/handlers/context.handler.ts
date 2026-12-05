@@ -1,5 +1,5 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
-import { getRequestContext, type UserContext } from "../request-context";
+import { getRequestContext, type UserContext } from "../../config/request-context";
 import type { GraphQLPreExecutionContext } from "../plugins/graphql.plugin";
 import { UnauthorizedException } from "../../../domain/common/domain-errors/unauthorized.exception";
 

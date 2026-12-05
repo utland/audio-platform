@@ -10,7 +10,7 @@ type MutationCreateResult {
 }
 
 type Query {
-  health: String!
+  version: String!
 }
 
 enum Role {

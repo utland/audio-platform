@@ -9,7 +9,7 @@ import { playlistResolver } from "../../../presentation/graphql/playlist/playlis
 import { trackResolver } from "../../../presentation/graphql/track/track.resolver.js";
 import { userResolver } from "../../../presentation/graphql/user/user.resolver.js";
 import { commonResolver } from "../../../presentation/graphql/common/common.resolver.js";
-import { type UserContext } from "../request-context.js";
+import { type UserContext } from "../../config/request-context.js";
 import { errorHandler } from "../handlers/error.handler.js";
 import { mergeTypeDefs } from "@graphql-tools/merge";
 import { makeExecutableSchema } from "@graphql-tools/schema";

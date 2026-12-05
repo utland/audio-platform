@@ -16,7 +16,8 @@ const serverSchema = Type.Object({
 
 const baseSchema = Type.Object({
   ...databaseSchema.properties,
-  ...serverSchema.properties
+  ...serverSchema.properties,
+  GIT_SHA: Type.Optional(Type.String({ default: "dev" }))
 });
 
 export type DatabaseSchema = Static<typeof databaseSchema>;

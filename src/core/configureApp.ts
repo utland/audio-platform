@@ -6,7 +6,7 @@ import playlistModulePlugin from "./modules/playlist-module.plugin.js";
 import trackModulePlugin from "./modules/track-module.plugin.js";
 import userModulePlugin from "./modules/user-module.plugin.js";
 import { type BaseSchema } from "./config/base.schema.js";
-import { requestContextStorage } from "./common/request-context.js";
+import { requestContextStorage } from "./config/request-context.js";
 import { randomUUID } from "crypto";
 import instancesInitPlugin from "./common/plugins/instances-init.plugin.js";
 import graphqlPlugin from "./common/plugins/graphql.plugin.js";
@@ -19,7 +19,7 @@ export const configureApp = (enableLogger = false, config: BaseSchema) => {
       createServer((req, res) => {
         const businessProcessId = (req.headers["x-request-id"] as string) || randomUUID();
         res.setHeader("x-request-id", businessProcessId);
-        requestContextStorage.run({ businessProcessId }, () => handler(req, res));
+        requestContextStorage.run({ businessProcessId, config }, () => handler(req, res));
       }),
     logger: enableLogger
       ? {
@@ -41,7 +41,7 @@ export const configureApp = (enableLogger = false, config: BaseSchema) => {
 
     const businessProcessId = (request.headers["x-request-id"] as string) || randomUUID();
     reply.header("x-request-id", businessProcessId);
-    requestContextStorage.run({ businessProcessId }, done);
+    requestContextStorage.run({ businessProcessId, config }, done);
   });
 
   fastify.register(databasePlugin, config);
