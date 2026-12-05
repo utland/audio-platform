@@ -13,7 +13,10 @@ if (!postgresUrl) {
   throw new Error("POSTGRES_URL is not defined");
 }
 
-const orm = await MikroORM.init(createOrmOptions(postgresUrl, "schema"));
+const orm = await MikroORM.init({
+  ...createOrmOptions(postgresUrl, "schema"),
+  allowGlobalContext: true
+});
 
 try {
   const builder = new EntityBuild(orm);
