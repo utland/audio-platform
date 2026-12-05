@@ -26,7 +26,7 @@ export const playlistResolver: ModuleResolvers = {
         new CreatePlaylistCommand(args.title, userId, args.isPublic ?? true, args.imgUrl ?? "")
       );
 
-      return { message: "Playlist is successfully created", id };
+      return { message: "Playlist is successfully created", id: "wrong-id" };
     },
     addTrackToPlaylist: async (
       _parent,
