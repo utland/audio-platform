@@ -11,7 +11,8 @@ describe("GraphQL API smoke tests", () => {
       NODE_ENV: "test" as const,
       PORT: 0,
       HOST: "test",
-      POSTGRES_URL: process.env.POSTGRES_TEST_URL as string
+      POSTGRES_URL: process.env.POSTGRES_TEST_URL as string,
+      GIT_SHA: "dev"
     };
 
     app = configureApp(false, smokeConfig);
@@ -49,10 +50,10 @@ describe("GraphQL API smoke tests", () => {
   };
 
   it("health query smoke", async () => {
-    const result = await graphqlRequest("query { health }");
+    const result = await graphqlRequest("query { version }");
 
     expect(result.errors).toBeUndefined();
-    expect(result.data?.health).toBe("ok");
+    expect(result.data?.version).toBe("dev");
   });
 
   it("registerUser mutation smoke", async () => {

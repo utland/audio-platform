@@ -8,8 +8,8 @@ export const ArtistSchema = defineEntity({
   tableName: "artists",
   extends: BaseAggregateSchema,
   properties: {
-    userId: p.string(),
-    name: p.string(),
+    userId: p.string().index("idx_artists_user_id"),
+    name: p.string().index("idx_artists_name"),
     bio: p.string(),
     photoUrl: p.text(),
     verified: p.boolean().default(false)

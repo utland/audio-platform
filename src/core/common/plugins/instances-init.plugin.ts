@@ -13,7 +13,6 @@ import { MicroOrmUserReadRepository } from "../../../infrastructure/persistence/
 import { MicroOrmTrackReadRepository } from "../../../infrastructure/persistence/track/repositories/track.microorm-read-repository.js";
 import { MicroOrmPlaylistReadRepository } from "../../../infrastructure/persistence/playlist/repositories/playlist.microorm-read-repository.js";
 import { MicroOrmAlbumReadRepository } from "../../../infrastructure/persistence/album/repositories/album.microorm-read-repository.js";
-import { UserFactory } from "../../../domain/user/user.factory.js";
 
 declare module "fastify" {
   interface FastifyInstance {
