@@ -13,3 +13,12 @@ type Mutation {
     photoUrl: String
   ): MutationCreateResult! @auth(roles: [ADMIN])
 }
+
+type ArtistInfo {
+  name: String!
+  bio: String!
+}
+
+type Query {
+  getArtistInfo(artistId: ID!): ArtistInfo!
+}
