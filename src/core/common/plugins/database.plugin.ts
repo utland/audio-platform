@@ -25,7 +25,10 @@ const databasePlugin = async (fastify: FastifyInstance, config: BaseSchema) => {
   await orm.em.getConnection().execute("SELECT now()");
 
   await orm.schema.ensureDatabase();
-  await orm.schema.update();
+
+  if (config.NODE_ENV === "test") {
+    await orm.schema.update();
+  }
 
   fastify.addHook("onClose", async () => {
     await orm.close();

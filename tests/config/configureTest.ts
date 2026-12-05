@@ -1,7 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { configureApp } from "../../src/core/configureApp";
 import "dotenv/config";
-import { RequestContext, type MikroORM } from "@mikro-orm/core";
 
 export const buildTestApp = async () => {
   const testConfig = {
