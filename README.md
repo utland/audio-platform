@@ -52,6 +52,9 @@ POSTGRES_TEST_PORT=5440
 POSTGRES_PASSWORD=password
 POSTGRES_DB=audio-platform
 POSTGRES_TEST_DB=audio-platform-test
+
+JWT_SECRET=example
+JWT_EXPIRES_IN=1h
 ```
 
 ```bash
