@@ -1,5 +1,5 @@
 import type { UserFactory } from "../../../../domain/user/user.factory.js";
-import type { IUserRepository } from "../../../../domain/user/user.repository.i.js";
+import type { IUserRepository } from "../../../../domain/user/ports/user.repository.i.js";
 import type { Command } from "../../../common/interfaces/command.i.js";
 import type { RegisterUserCommand } from "./register-user.command.js";
 

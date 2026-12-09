@@ -32,7 +32,7 @@ export default [
     }
   },
   {
-    files: ["src/{core,application,presentation,infrastructure}/**/*.{ts,js}"],
+    files: ["src/{domain,application,presentation,infrastructure}/**/*.{ts,js}"],
     plugins: {
       boundaries
     },

@@ -3,7 +3,7 @@ import { ForbiddenException } from "../common/domain-errors/forbidden.exception"
 import { NotFoundException } from "../common/domain-errors/not-found.exception";
 import type { DomainFactory } from "../common/interfaces/domain-factory.i";
 import { User, UserRole } from "../user/entities/user.entity";
-import type { IUserRepository } from "../user/user.repository.i";
+import type { IUserRepository } from "../user/ports/user.repository.i";
 import { Artist } from "./entities/artist.entity";
 
 type ArtistFactoryArgs = {

@@ -1,8 +1,8 @@
-import type { IPasswordService } from "../../application/user/ports/password-hashing.service.i";
+import type { IPasswordService } from "./ports/password-hashing.service.i";
 import { ConflictException } from "../common/domain-errors/conflict.exception";
 import type { DomainFactory } from "../common/interfaces/domain-factory.i";
 import { User } from "./entities/user.entity";
-import type { IUserRepository } from "./user.repository.i";
+import type { IUserRepository } from "./ports/user.repository.i";
 
 type UserFactoryArgs = {
   email: string;
