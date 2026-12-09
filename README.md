@@ -52,6 +52,9 @@ POSTGRES_TEST_PORT=5440
 POSTGRES_PASSWORD=password
 POSTGRES_DB=audio-platform
 POSTGRES_TEST_DB=audio-platform-test
+
+JWT_SECRET=example
+JWT_EXPIRES_IN=1h
 ```
 
 ```bash
@@ -110,7 +113,7 @@ npm run test:e2e
 
 ## 6. Навігація по артефактах рев'ю
 
-- **[DEFENSE.md](./standarts/DEFENSE.md)** — короткий звіт для захисту (топ-3 розбіжності, ключові рішення, перевірка).
-- **[spec.md](./standarts/spec.md)** — специфікація, ER-модель, сценарії оновлення даних та критерії прийняття.
-- **[adr/](././standarts/adr/)** — зафіксовані архітектурні рішення (MADR).
-- **[mutation.md](././standarts/mutation/mutation.md)** — звіт щодо прогону мутантів та класифікація вижилих
+- **[labN/DEFENSE.md](./docs/)** — короткий звіт для захисту (топ-3 розбіжності, ключові рішення, перевірка).
+- **[labN/spec.md](./docs)** — специфікація, ER-модель, сценарії оновлення даних та критерії прийняття.
+- **[adr/](./docs/adr/)** — зафіксовані архітектурні рішення (MADR).
+- **[mutation.md](./docs/lab3/mutation/mutation.md)** — звіт щодо прогону мутантів та класифікація вижилих

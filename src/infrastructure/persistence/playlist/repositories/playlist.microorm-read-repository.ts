@@ -20,11 +20,11 @@ export class MicroOrmPlaylistReadRepository implements IPlaylistReadRepository {
       FROM playlists p
       LEFT JOIN playlist_track pt ON pt.playlist_id = p.id
       LEFT JOIN tracks t ON t.id = pt.track_id
-      WHERE p.id = '${playlistId}'
+      WHERE p.id = ?
       ORDER BY pt.date_added ASC NULLS LAST
     `;
 
-    const result = await this.em.getConnection().execute(query);
+    const result = await this.em.getConnection().execute(query, [playlistId]);
     if (!result || result.length === 0) return null;
 
     return PlaylistReadMapper.mapToGetPlaylistTracks(result);

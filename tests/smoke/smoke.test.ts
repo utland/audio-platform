@@ -12,6 +12,8 @@ describe("GraphQL API smoke tests", () => {
       PORT: 0,
       HOST: "test",
       POSTGRES_URL: process.env.POSTGRES_TEST_URL as string,
+      JWT_SECRET: "example",
+      JWT_EXPIRES_IN: "1h",
       GIT_SHA: "dev"
     };
 
