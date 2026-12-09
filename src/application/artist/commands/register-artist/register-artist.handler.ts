@@ -3,7 +3,7 @@ import type { IArtistRepository } from "../../../../domain/artist/artist.reposit
 import { NotFoundException } from "../../../../domain/common/domain-errors/not-found.exception.js";
 import type { UnitOfWorkPort } from "../../../../domain/common/interfaces/unit-of-work.i.js";
 import { UserRole } from "../../../../domain/user/entities/user.entity.js";
-import type { IUserRepository } from "../../../../domain/user/user.repository.i.js";
+import type { IUserRepository } from "../../../../domain/user/ports/user.repository.i.js";
 import type { Command } from "../../../common/interfaces/command.i.js";
 import type { RegisterArtistCommand } from "./register-artist.command.js";
 

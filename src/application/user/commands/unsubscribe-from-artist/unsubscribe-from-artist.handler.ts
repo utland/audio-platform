@@ -1,4 +1,4 @@
-import type { IUserRepository } from "../../../../domain/user/user.repository.i";
+import type { IUserRepository } from "../../../../domain/user/ports/user.repository.i";
 import { NotFoundException } from "../../../../domain/common/domain-errors/not-found.exception";
 import type { Command } from "../../../common/interfaces/command.i";
 import type { UnsubscribeFromArtistCommand } from "./unsubscribe-from-artist.command";

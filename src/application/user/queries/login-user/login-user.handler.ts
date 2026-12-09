@@ -1,8 +1,8 @@
 import { BadRequestException } from "../../../../domain/common/domain-errors/bad-request.exception";
 import { NotFoundException } from "../../../../domain/common/domain-errors/not-found.exception";
-import type { IUserRepository } from "../../../../domain/user/user.repository.i";
+import type { IUserRepository } from "../../../../domain/user/ports/user.repository.i";
 import type { Query } from "../../../common/interfaces/query.i";
-import type { IPasswordService } from "../../ports/password-hashing.service.i";
+import type { IPasswordService } from "../../../../domain/user/ports/password-hashing.service.i";
 import type { ITokenService } from "../../ports/token.service.i";
 import type { LoginUserQuery } from "./login-user.query";
 import type { LoginUserDtoRes } from "./login-user.dto-res";

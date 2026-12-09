@@ -1,6 +1,6 @@
 import { NotFoundException } from "../common/domain-errors/not-found.exception";
 import type { DomainFactory } from "../common/interfaces/domain-factory.i";
-import type { IUserRepository } from "../user/user.repository.i";
+import type { IUserRepository } from "../user/ports/user.repository.i";
 import { Playlist } from "./entity/playlist.entity";
 
 type PlaylistFactoryArgs = {

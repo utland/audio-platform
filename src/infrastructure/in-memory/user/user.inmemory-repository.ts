@@ -1,5 +1,5 @@
 import type { User } from "../../../domain/user/entities/user.entity.js";
-import type { IUserRepository } from "../../../domain/user/user.repository.i.js";
+import type { IUserRepository } from "../../../domain/user/ports/user.repository.i.js";
 import { InMemoryDbMock } from "../db-mock.js";
 
 export class InMemoryUserRepository implements IUserRepository {

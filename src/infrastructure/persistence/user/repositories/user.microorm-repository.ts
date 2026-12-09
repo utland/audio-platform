@@ -1,6 +1,6 @@
 import { type EntityManager } from "@mikro-orm/postgresql";
 import { User } from "../../../../domain/user/entities/user.entity";
-import type { IUserRepository } from "../../../../domain/user/user.repository.i";
+import type { IUserRepository } from "../../../../domain/user/ports/user.repository.i";
 import { UserArtist } from "../../../../domain/user/entities/user-artist.entity";
 
 export class MicroOrmUserRepository implements IUserRepository {

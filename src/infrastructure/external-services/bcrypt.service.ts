@@ -1,4 +1,4 @@
-import type { IPasswordService } from "../../application/user/ports/password-hashing.service.i";
+import type { IPasswordService } from "../../domain/user/ports/password-hashing.service.i";
 import { hash, compare } from "bcrypt";
 
 export class BcryptService implements IPasswordService {
