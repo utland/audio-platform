@@ -27,7 +27,9 @@
     "migrate:data:create": "tsx src/core/common/db/migrate.ts create --data",
     "migrate:data:up": "tsx src/core/common/db/migrate.ts up --data",
     "migrate:data:down": "tsx src/core/common/db/migrate.ts down --data",
-    "db:seed": "tsx tests/config/db-seed.ts"
+    "db:seed": "tsx tests/config/seeds/full-seed.ts",
+    "db:seed:init": "tsx tests/config/seeds/init-seed.ts",
+    "db:clear": "tsx tests/config/seeds/clear-seed.ts"
   },
   "lint-staged": {
     "*.{ts,js,json,graphql,md}": [
