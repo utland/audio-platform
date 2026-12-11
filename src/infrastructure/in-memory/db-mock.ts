@@ -1,7 +1,7 @@
+import type { Track } from "@audio-platform/track";
 import type { Album } from "../../domain/album/album.entity.js";
 import type { Artist } from "../../domain/artist/entities/artist.entity.js";
 import type { Playlist } from "../../domain/playlist/entity/playlist.entity.js";
-import type { Track } from "../../domain/track/entities/track.entity.js";
 import type { User } from "../../domain/user/entities/user.entity.js";
 
 export const InMemoryDbMock: {

@@ -1,4 +1,4 @@
-import type { Track } from "./entities/track.entity";
+import { Track } from "./entities/track.entity.js";
 
 export interface ITrackRepository {
   findById(id: string): Promise<Track | null>;

@@ -14,14 +14,13 @@ export const testConfig = {
 
 export const buildTestApp = async () => {
   const app = configureApp(false, testConfig);
+  await app.ready();
 
   const conn = app.orm.em.getConnection();
 
   await conn.execute(
     "TRUNCATE TABLE track_user, user_artist, social_link, playlist_tracks, playlists, tracks, albums, artists, users RESTART IDENTITY CASCADE"
   );
-
-  await app.ready();
 
   return app;
 };

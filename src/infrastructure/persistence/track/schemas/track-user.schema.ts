@@ -1,6 +1,6 @@
 import { defineEntity, p } from "@mikro-orm/core";
 import { BaseLocalEntitySchema } from "../../common/schemas/local-entity.schema";
-import { TrackUser } from "../../../../domain/track/entities/track-user.entity";
+import { TrackUser } from "@audio-platform/track";
 
 export const TrackUserSchema = defineEntity({
   class: TrackUser,

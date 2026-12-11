@@ -1,4 +1,4 @@
-import { LocalEnity } from "../../common/domain-objects/local-entity";
+import { LocalEnity } from "../../common/domain-objects/local-entity.js";
 
 export class TrackUser extends LocalEnity {
   constructor(

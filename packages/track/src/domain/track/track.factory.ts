@@ -1,8 +1,7 @@
-import type { IAlbumRepository } from "../album/album.repository.i";
-import type { IArtistRepository } from "../artist/artist.repository.i";
-import { NotFoundException } from "../common/domain-errors/not-found.exception";
-import type { DomainFactory } from "../common/interfaces/domain-factory.i";
-import { Track } from "./entities/track.entity";
+import { NotFoundException } from "../common/domain-errors/not-found.exception.js";
+import { DomainFactory } from "../common/interfaces/domain-factory.i.js";
+import { IAlbumRepository } from "../common/interfaces/album.repository.i.js";
+import { Track } from "./entities/track.entity.js";
 
 type TrackFactoryArgs = {
   title: string;
@@ -13,10 +12,7 @@ type TrackFactoryArgs = {
 };
 
 export class TrackFactory implements DomainFactory<Track> {
-  constructor(
-    private readonly albumRepository: IAlbumRepository,
-    private readonly artistRepository: IArtistRepository
-  ) {}
+  constructor(private readonly albumRepository: IAlbumRepository) {}
 
   public async create(args: TrackFactoryArgs): Promise<Track> {
     const { title, duration, views, albumId, audioUrl } = args;

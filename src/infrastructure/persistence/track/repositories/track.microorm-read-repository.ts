@@ -1,7 +1,6 @@
 import type { EntityManager } from "@mikro-orm/postgresql";
-import type { ITrackReadRepository } from "../../../../application/track/ports/track.read-repository";
-import type { ListenTrackAudioDtoRes } from "../../../../application/track/queries/listen-track-audio/listen-track-audio.dto-res";
 import { TrackReadMapper } from "./track.read-mapper";
+import type { ITrackReadRepository, ListenTrackAudioDtoRes } from "@audio-platform/track";
 
 export class MicroOrmTrackReadRepository implements ITrackReadRepository {
   constructor(private readonly em: EntityManager) {}

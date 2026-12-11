@@ -1,6 +1,8 @@
-import { PublishTrackCommand } from "../../../application/track/commands/publish-track/publish-track.command.js";
-import { RecordTrackPlayCommand } from "../../../application/track/commands/record-track-play/record-track-play.command.js";
-import { ListenTrackAudioQuery } from "../../../application/track/queries/listen-track-audio/listen-track-audio.query.js";
+import {
+  ListenTrackAudioQuery,
+  PublishTrackCommand,
+  RecordTrackPlayCommand
+} from "@audio-platform/track";
 import type { ModuleResolvers } from "../common/module-resolvers.i.js";
 import type { GraphqlGetTrackByIdArgs } from "./dtos/graphql-get-track-by-id.args.js";
 import type { GraphqlListTracksArgs } from "./dtos/graphql-list-tracks.args.js";

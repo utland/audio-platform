@@ -1,5 +1,4 @@
-import type { Track } from "../../../domain/track/entities/track.entity.js";
-import type { ITrackRepository } from "../../../domain/track/track.repository.i.js";
+import type { ITrackRepository, Track } from "@audio-platform/track";
 import { InMemoryDbMock } from "../db-mock.js";
 
 export class InMemoryTrackRepository implements ITrackRepository {

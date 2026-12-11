@@ -1,5 +1,5 @@
+import type { Track } from "@audio-platform/track";
 import { AggregateRoot } from "../common/domain-objects/aggregate";
-import type { Track } from "../track/entities/track.entity";
 
 export class Album extends AggregateRoot {
   tracks: Track[];

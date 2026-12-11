@@ -39,7 +39,11 @@
       "eslint --fix"
     ]
   },
+  "workspaces": [
+    "packages/*"
+  ],
   "dependencies": {
+    "@audio-platform/track": "^1.0.0",
     "@fastify/type-provider-typebox": "^6.3.0",
     "@graphql-tools/merge": "^10.0.10",
     "@graphql-tools/schema": "^11.0.10",

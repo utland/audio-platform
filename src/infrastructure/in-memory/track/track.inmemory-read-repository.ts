@@ -1,5 +1,4 @@
-import type { ITrackReadRepository } from "../../../application/track/ports/track.read-repository.js";
-import type { ListenTrackAudioDtoRes } from "../../../application/track/queries/listen-track-audio/listen-track-audio.dto-res.js";
+import type { ITrackReadRepository, ListenTrackAudioDtoRes } from "@audio-platform/track";
 import { InMemoryDbMock } from "../db-mock.js";
 
 export class InMemoryTrackReadRepository implements ITrackReadRepository {
