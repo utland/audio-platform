@@ -1,7 +1,5 @@
-import { Collection, type EntityManager } from "@mikro-orm/postgresql";
-import type { ITrackRepository } from "../../../../domain/track/track.repository.i";
-import { Track } from "../../../../domain/track/entities/track.entity";
-import { TrackUser } from "../../../../domain/track/entities/track-user.entity";
+import { Track, TrackUser, type ITrackRepository } from "@audio-platform/track";
+import { type EntityManager } from "@mikro-orm/postgresql";
 
 export class MicroOrmTrackRepository implements ITrackRepository {
   constructor(private readonly em: EntityManager) {}

@@ -6,8 +6,16 @@ type Track {
   playsCount: Int!
 }
 
+type TrackWithAlbumAndArtist {
+  title: String!
+  albumName: String
+  albumImageUrl: String
+  audioUrl: String!
+  artistName: String
+}
+
 type Query {
-  getTrackById(id: ID!): Track!
+  getTrackById(id: ID!): TrackWithAlbumAndArtist!
   listTracks(limit: Int = 20, offset: Int = 0): [Track!]!
 }
 

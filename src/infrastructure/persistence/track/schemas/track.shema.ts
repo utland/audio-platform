@@ -1,6 +1,6 @@
 import { defineEntity, p } from "@mikro-orm/core";
 import { BaseAggregateSchema } from "../../common/schemas/aggregate.schema";
-import { Track } from "../../../../domain/track/entities/track.entity";
+import { Track } from "@audio-platform/track";
 
 export const TrackSchema = defineEntity({
   class: Track,

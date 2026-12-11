@@ -1,8 +1,8 @@
 import { MikroORM } from "@mikro-orm/core";
 import { User, UserRole } from "../../src/domain/user/entities/user.entity";
-import { Track } from "../../src/domain/track/entities/track.entity";
 import { Artist } from "../../src/domain/artist/entities/artist.entity";
 import { Album } from "../../src/domain/album/album.entity";
+import { Track } from "@audio-platform/track";
 
 export class EntityBuild {
   constructor(private orm: MikroORM) {}

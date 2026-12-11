@@ -1,6 +1,6 @@
-import { ConflictException } from "../../common/domain-errors/conflict.exception";
-import { AggregateRoot } from "../../common/domain-objects/aggregate";
-import { TrackUser } from "./track-user.entity";
+import { ConflictException } from "../../common/domain-errors/conflict.exception.js";
+import { AggregateRoot } from "../../common/domain-objects/aggregate.js";
+import { TrackUser } from "./track-user.entity.js";
 
 export class Track extends AggregateRoot {
   public users: TrackUser[];

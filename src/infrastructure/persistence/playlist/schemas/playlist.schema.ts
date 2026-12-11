@@ -1,7 +1,6 @@
-import { Collection, defineEntity, p } from "@mikro-orm/core";
+import { defineEntity, p } from "@mikro-orm/core";
 import { BaseAggregateSchema } from "../../common/schemas/aggregate.schema";
 import { Playlist } from "../../../../domain/playlist/entity/playlist.entity";
-import { PlaylistTrackSchema } from "./playlist-track.schema";
 
 export const PlaylistSchema = defineEntity({
   class: Playlist,
@@ -11,7 +10,7 @@ export const PlaylistSchema = defineEntity({
   properties: {
     name: p.string(),
     isPublic: p.boolean(),
-    imgUrl: p.text(),
+    imgUrl: p.text().nullable(),
     ownerId: p.string()
   }
 });

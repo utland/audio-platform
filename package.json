@@ -7,7 +7,7 @@
   "type": "module",
   "main": "main.js",
   "scripts": {
-    "build": "tsc && tsc-alias -f && copyfiles -u 1 \"src/**/*.graphql\" dist",
+    "build": "npm run build --workspace=@audio-platform/track && tsc && tsc-alias -f && copyfiles -u 1 \"src/**/*.graphql\" dist",
     "start": "node dist/main.js",
     "dev": "tsx watch src/main.ts",
     "lint": "eslint .",
@@ -27,7 +27,11 @@
     "migrate:data:create": "tsx src/core/common/db/migrate.ts create --data",
     "migrate:data:up": "tsx src/core/common/db/migrate.ts up --data",
     "migrate:data:down": "tsx src/core/common/db/migrate.ts down --data",
-    "db:seed": "tsx tests/config/db-seed.ts"
+    "db:seed": "tsx tests/config/seeds/full-seed.ts",
+    "db:seed:init": "tsx tests/config/seeds/init-seed.ts",
+    "db:clear": "tsx tests/config/seeds/clear-seed.ts",
+    "load": "tsx scripts/load-test.ts",
+    "profile": "NODE_ENV=production npx clinic doctor -- node dist/main.js"
   },
   "lint-staged": {
     "*.{ts,js,json,graphql,md}": [
@@ -35,7 +39,11 @@
       "eslint --fix"
     ]
   },
+  "workspaces": [
+    "packages/*"
+  ],
   "dependencies": {
+    "@audio-platform/track": "^1.0.0",
     "@fastify/type-provider-typebox": "^6.3.0",
     "@graphql-tools/merge": "^10.0.10",
     "@graphql-tools/schema": "^11.0.10",
@@ -57,11 +65,15 @@
     "@babel/core": "^8.1.4",
     "@babel/eslint-parser": "^8.1.2",
     "@babel/preset-typescript": "^8.0.7",
+    "@faker-js/faker": "^10.6.0",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@types/autocannon": "^7.12.7",
     "@types/bcrypt": "^6.0.0",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.11",
+    "autocannon": "^9.0.0",
+    "clinic": "^13.0.0",
     "copyfiles": "^2.4.1",
     "eslint": "^10.16.0",
     "eslint-import-resolver-typescript": "^4.4.5",

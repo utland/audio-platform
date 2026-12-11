@@ -1,6 +1,6 @@
+import type { ITrackRepository } from "@audio-platform/track";
 import { NotFoundException } from "../../../../domain/common/domain-errors/not-found.exception.js";
 import type { IPlaylistRepository } from "../../../../domain/playlist/playlist.repository.i.js";
-import type { ITrackRepository } from "../../../../domain/track/track.repository.i.js";
 import type { Command } from "../../../common/interfaces/command.i.js";
 import type { AddTrackToPlaylistCommand } from "./add-track-to-playlist.command.js";
 

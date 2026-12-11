@@ -1,7 +1,6 @@
 import type { EntityManager } from "@mikro-orm/postgresql";
-import type { ITrackReadRepository } from "../../../../application/track/ports/track.read-repository";
-import type { ListenTrackAudioDtoRes } from "../../../../application/track/queries/listen-track-audio/listen-track-audio.dto-res";
 import { TrackReadMapper } from "./track.read-mapper";
+import type { ITrackReadRepository, ListenTrackAudioDtoRes } from "@audio-platform/track";
 
 export class MicroOrmTrackReadRepository implements ITrackReadRepository {
   constructor(private readonly em: EntityManager) {}
@@ -12,12 +11,12 @@ export class MicroOrmTrackReadRepository implements ITrackReadRepository {
                 t.title,
                 t.audio_url as "audioUrl",
                 a.title as "albumName",
-                a.album_img_url as "albumImageUrl",
+                a.img_url as "albumImageUrl",
                 ar.name as "artistName"
-            FROM track t
-            LEFT JOIN album a ON t.album_id = a.id
-            LEFT JOIN artist ar ON t.artist_id = ar.id
-            WHERE t.id = $1
+            FROM tracks t
+            LEFT JOIN albums a ON t.album_id = a.id
+            LEFT JOIN artists ar ON t.artist_id = ar.id
+            WHERE t.id = ?
         `;
 
     const result = await this.em.getConnection().execute(query, [trackId]);

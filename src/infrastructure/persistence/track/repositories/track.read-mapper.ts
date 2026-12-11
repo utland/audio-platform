@@ -1,4 +1,4 @@
-import { ListenTrackAudioDtoRes } from "../../../../application/track/queries/listen-track-audio/listen-track-audio.dto-res";
+import { ListenTrackAudioDtoRes } from "@audio-platform/track";
 
 export class TrackReadMapper {
   static mapToGetTrackForListening(rows: any): ListenTrackAudioDtoRes {
