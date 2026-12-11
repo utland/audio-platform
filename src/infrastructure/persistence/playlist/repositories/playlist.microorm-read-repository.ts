@@ -18,7 +18,7 @@ export class MicroOrmPlaylistReadRepository implements IPlaylistReadRepository {
         t.title AS "trackTitle",
         t.views
       FROM playlists p
-      LEFT JOIN playlist_track pt ON pt.playlist_id = p.id
+      LEFT JOIN playlist_tracks pt ON pt.playlist_id = p.id
       LEFT JOIN tracks t ON t.id = pt.track_id
       WHERE p.id = ?
       ORDER BY pt.date_added ASC NULLS LAST

@@ -5,7 +5,6 @@ type TrackAlbum {
 }
 
 type Album {
-  id: ID!
   title: String!
   releaseDate: String!
   imageUrl: String

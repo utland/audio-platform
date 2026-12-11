@@ -12,12 +12,12 @@ export class MicroOrmTrackReadRepository implements ITrackReadRepository {
                 t.title,
                 t.audio_url as "audioUrl",
                 a.title as "albumName",
-                a.album_img_url as "albumImageUrl",
+                a.img_url as "albumImageUrl",
                 ar.name as "artistName"
-            FROM track t
-            LEFT JOIN album a ON t.album_id = a.id
-            LEFT JOIN artist ar ON t.artist_id = ar.id
-            WHERE t.id = $1
+            FROM tracks t
+            LEFT JOIN albums a ON t.album_id = a.id
+            LEFT JOIN artists ar ON t.artist_id = ar.id
+            WHERE t.id = ?
         `;
 
     const result = await this.em.getConnection().execute(query, [trackId]);
