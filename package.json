@@ -7,7 +7,7 @@
   "type": "module",
   "main": "main.js",
   "scripts": {
-    "build": "tsc && tsc-alias -f && copyfiles -u 1 \"src/**/*.graphql\" dist",
+    "build": "npm run build --workspace=@audio-platform/track && tsc && tsc-alias -f && copyfiles -u 1 \"src/**/*.graphql\" dist",
     "start": "node dist/main.js",
     "dev": "tsx watch src/main.ts",
     "lint": "eslint .",

@@ -8,6 +8,7 @@ import {
   UniqueConstraintViolationException
 } from "@mikro-orm/core";
 import { BaseDomainError } from "../../../domain/common/domain-objects/domain-error";
+import { BaseDomainError as TrackDomainError } from "@audio-platform/track";
 
 type GraphQLErrorFormatter = NonNullable<MercuriusOptions["errorFormatter"]>;
 
@@ -42,7 +43,7 @@ export const errorHandler: GraphQLErrorFormatter = (result, context) => {
       return buildGraphQLError(error, error.message, 400, "BAD_USER_INPUT");
     }
 
-    if (originalError instanceof BaseDomainError) {
+    if (originalError instanceof BaseDomainError || originalError instanceof TrackDomainError) {
       context.app.log.warn(
         {
           status: originalError.status,
